@@ -36,6 +36,7 @@ Monthly entries are ordered by date so additions can be tracked over time. Dates
 - Added a [PPF aftercare and washing guide](/blog/how-to-wash-car-after-ppf-uae) and a [PPF vs ceramic coating comparison](/blog/ppf-vs-ceramic-coating-uae).
 - Created distinct custom cover artwork for the two new guides and updated their social sharing images.
 - The new guides include local studio references, service links, search metadata and practical FAQs where useful.
+- Search Console snapshot: `https://autoglow.ae/sitemap.xml` showed “Couldn't fetch,” last read 1 November, 32 discovered pages and 0 videos. Follow-up live check returned HTTP 200 with valid XML, 36 URLs (9 blog URLs), and HTTP 200 from every listed page. The four additional URLs are the newer blog posts. Resubmit in Search Console to trigger a fresh fetch; the report status is controlled by Google.
 
 ## Technology
 

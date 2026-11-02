@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blogs';
 
+// Rebuild the sitemap at most five minutes after a request sees it as stale.
+export const revalidate = 300;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://autoglow.ae';
   const routes = [
@@ -36,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: route === '' || route === '/services' || route === '/glanzpro' || route === '/blog' ? 'weekly' : 'monthly',
-    priority: route === '' ? 1.0 : route === '/glanzpro' || route.startsWith('/services') || route === '/blog' ? 0.9 : 0.8,
+    priority: route === '' ? 1.0 : route === '/blog' ? 0.95 : route === '/glanzpro' || route.startsWith('/services') ? 0.9 : 0.8,
   }));
 
   const posts = getAllPosts();
@@ -44,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/blog/${post.slug}`,
     ...(post.updatedAt || post.date ? { lastModified: new Date(post.updatedAt || post.date).toISOString() } : {}),
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: 0.9,
   }));
 
   return [...staticEntries, ...blogEntries];

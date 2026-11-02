@@ -1,6 +1,7 @@
 ---
 title: "PPF Installation in Abu Dhabi: A Practical Guide to Choosing Coverage"
 date: "2026-11-02"
+updatedAt: "2026-11-02"
 author: "AutoGlow Car Care"
 authorRole: "AutoGlow Editorial Team"
 authorAvatar: "https://res.cloudinary.com/dnf24p24f/image/upload/v1781864421/Auto_Glow_Logo.png"

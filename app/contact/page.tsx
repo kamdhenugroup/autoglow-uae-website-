@@ -126,6 +126,14 @@ export default function ContactPage() {
       }
 
       setSubmitted(true);
+      try {
+        (window as any).gtag?.("event", "generate_lead", {
+          form_name: "contact_page",
+          studio: formData.studio === "Abu Dhabi" ? "abu_dhabi" : "dubai",
+          service: formData.service || "not_selected",
+          site_section: "main_site",
+        });
+      } catch {}
       playSound("success");
     } catch (err: any) {
       setErrorMessage(err.message || "An error occurred while sending your request.");

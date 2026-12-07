@@ -14,6 +14,7 @@ import { GrainTexture } from '@/components/ui/grain-texture';
 import { EntryLoader } from '@/components/ui/entry-loader';
 import { SoundEffects } from '@/components/sound-effects';
 import { CookieBanner } from '@/components/cookie-banner';
+import { AnalyticsEvents } from '@/components/analytics-events';
 import './globals.css';
 
 const inter = Inter({
@@ -138,7 +139,15 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-5M4ZMJNZJR');
+              var agCfg = {};
+              try {
+                var agQ = new URLSearchParams(location.search);
+                if (agQ.get('internal') === '1') localStorage.setItem('ag_internal', '1');
+                if (agQ.get('internal') === '0') localStorage.removeItem('ag_internal');
+                if (localStorage.getItem('ag_internal') === '1') agCfg.traffic_type = 'internal';
+              } catch (e) {}
+              if (['autoglow.ae', 'www.autoglow.ae'].indexOf(location.hostname) < 0) agCfg.traffic_type = 'internal';
+              gtag('config', 'G-5M4ZMJNZJR', agCfg);
             `,
           }}
         />
@@ -178,6 +187,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               <Footer />
               <WhatsAppButton />
               <CookieBanner />
+              <AnalyticsEvents />
             </SmoothScroll>
           </LanguageProvider>
         </ThemeProvider>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { sendMetaLead } from "@/lib/meta-capi";
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,7 +15,10 @@ export async function POST(req: NextRequest) {
       website_url,
       recaptchaVerified,
       recaptchaToken,
-      formTime
+      formTime,
+      event_id,
+      internal,
+      page_url
     } = body;
 
     // 1. Honeypot check - silently drop bot submissions without raising alarm
@@ -153,6 +157,7 @@ export async function POST(req: NextRequest) {
         }
 
         console.log("Resend email successfully sent:", data);
+        await sendMetaLead(req, { eventId: event_id, name, email, phone, studio, service, internal: !!internal, pageUrl: page_url });
         return NextResponse.json({ success: true, data });
       } catch (sendErr: any) {
         console.error("Resend email exception:", sendErr);
@@ -163,6 +168,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    await sendMetaLead(req, { eventId: event_id, name, email, phone, studio, service, internal: !!internal, pageUrl: page_url });
     return NextResponse.json({
       success: true,
       message: "Request received! Please configure RESEND_API_KEY environment variable to enable email delivery."

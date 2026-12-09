@@ -101,6 +101,9 @@ export default function ContactPage() {
       // Get reCAPTCHA v3 token seamlessly
       const token = await executeRecaptchaV3();
 
+      const eventId = "ct-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      let isInternal = false;
+      try { isInternal = localStorage.getItem("ag_internal") === "1"; } catch {}
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -116,6 +119,9 @@ export default function ContactPage() {
           recaptchaVerified: true,
           recaptchaToken: token,
           formTime: formStartTime,
+          event_id: eventId,
+          internal: isInternal,
+          page_url: window.location.href,
         }),
       });
 
@@ -133,6 +139,9 @@ export default function ContactPage() {
           service: formData.service || "not_selected",
           site_section: "main_site",
         });
+      } catch {}
+      try {
+        (window as any).fbq?.("track", "Lead", { content_name: formData.service || "General enquiry", content_category: formData.studio, currency: "AED" }, { eventID: eventId });
       } catch {}
       playSound("success");
     } catch (err: any) {

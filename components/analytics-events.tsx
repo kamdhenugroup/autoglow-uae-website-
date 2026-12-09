@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 // Sends call, WhatsApp, email and share taps to Google Analytics.
 // Event names match the /packages pages so both parts of the site report the same way.
@@ -11,12 +12,29 @@ const STUDIO_BY_NUMBER: Record<string, string> = {
   "971506321408": "abu_dhabi",
 };
 
+// Meta names match the /packages pages: call taps are a custom event, WhatsApp taps are Contact.
+const META: Record<string, [string, string]> = {
+  click_call: ["trackCustom", "Call_Button_Tapped"],
+  whatsapp_click: ["track", "Contact"],
+};
+
 function send(name: string, params: Record<string, string>) {
-  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void; fbq?: (...args: unknown[]) => void };
   if (typeof w.gtag === "function") w.gtag("event", name, { ...params, site_section: "main_site" });
+  const m = META[name];
+  if (m && typeof w.fbq === "function") w.fbq(m[0], m[1], { content_category: params.studio || "", page_path: params.page_path || "" });
 }
 
 export function AnalyticsEvents() {
+  const pathname = usePathname();
+  const first = useRef(true);
+  useEffect(() => {
+    // Meta counts the first page view from the base code; later in-app page changes are sent here.
+    if (first.current) { first.current = false; return; }
+    const w = window as unknown as { fbq?: (...args: unknown[]) => void };
+    if (typeof w.fbq === "function") w.fbq("track", "PageView");
+  }, [pathname]);
+
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;

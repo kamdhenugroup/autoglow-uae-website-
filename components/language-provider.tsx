@@ -25,6 +25,7 @@ const DICTIONARY: Record<string, { en: any; ar: any }> = {
   "nav.glanzpro": { en: "GlanzPro", ar: "جلاينز برو" },
   "nav.about": { en: "About", ar: "من نحن" },
   "nav.gallery": { en: "Gallery", ar: "المعرض" },
+  "nav.packages": { en: "Packages", ar: "الباقات" },
   "nav.reviews": { en: "Reviews", ar: "الآراء" },
   "nav.contact": { en: "Contact", ar: "اتصل بنا" },
   "nav.book": { en: "Book Consultation", ar: "احجز استشارة" },

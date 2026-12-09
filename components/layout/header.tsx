@@ -98,6 +98,7 @@ const SERVICES_REPAIR = [
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/packages/", label: "nav.packages" },
   { href: "/glanzpro", label: "GlanzPro" },
   { href: "/about", label: "About Us" },
   {
@@ -513,6 +514,13 @@ export function Header() {
             </AnimatePresence>
           </div>
 
+          <a
+            href="/packages/"
+            className="text-[11px] xl:text-xs 2xl:text-sm font-semibold tracking-wider text-foreground/70 hover:text-foreground transition-colors uppercase py-2 whitespace-nowrap"
+          >
+            {t("nav.packages")}
+          </a>
+
           <Link
             href="/glanzpro"
             className="text-[11px] xl:text-xs 2xl:text-sm font-bold tracking-wider transition-colors uppercase py-2 flex items-center whitespace-nowrap"
@@ -637,8 +645,10 @@ export function Header() {
                 <div className="space-y-6">
                   <p className="font-mono text-[10px] text-muted uppercase tracking-widest border-b border-border/40 pb-2">{t("nav.navigation")}</p>
                   <nav className="flex flex-col gap-4">
-                    {NAV_LINKS.filter(link => !link.subLinks).map((link) => (
-                      <Link
+                    {NAV_LINKS.filter(link => !link.subLinks).map((link) => {
+                      const Tag: any = link.href?.startsWith("/packages") ? "a" : Link;
+                      return (
+                      <Tag
                         key={link.label}
                         href={link.href!}
                         onClick={() => setIsOpen(false)}
@@ -646,8 +656,9 @@ export function Header() {
                       >
                         <span>{t(link.label)}</span>
                         <Icon icon="solar:arrow-right-linear" className="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-accent" />
-                      </Link>
-                    ))}
+                      </Tag>
+                      );
+                    })}
                   </nav>
                 </div>
 

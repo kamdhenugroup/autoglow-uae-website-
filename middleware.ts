@@ -44,8 +44,8 @@ export async function middleware(req: NextRequest) {
   if (!r) return NextResponse.next();
   let dest = r.to;
   if (!/^https?:\/\//i.test(dest)) {
-    const proto = req.headers.get("x-forwarded-proto")?.split(",")[0].trim() || req.nextUrl.protocol.replace(":", "");
     const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host;
+    const proto = /^(localhost|127\.)/.test(host) ? "http" : "https";
     dest = `${proto}://${host}${dest.startsWith("/") ? "" : "/"}${dest}`;
   }
   return NextResponse.redirect(dest, r.permanent ? 308 : 307);

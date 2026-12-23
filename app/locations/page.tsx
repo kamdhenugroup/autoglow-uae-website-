@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocations } from "@/lib/cms";
 import { Icon } from "@iconify/react";
 
 export const metadata: Metadata = {
@@ -9,26 +10,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://autoglow.ae/locations" },
 };
 
-const studios = [
-  {
-    title: "AutoGlow Dubai HQ",
-    area: "Al Quoz Industrial 2",
-    address: "Gate No. 3, Plot 1014, 22nd Street, Al Quoz, Dubai",
-    phone: "+971 50 467 0081",
-    href: "/locations/dubai",
-    map: "https://maps.app.goo.gl/jysz6nVVBeTLsmz56",
-  },
-  {
-    title: "AutoGlow Abu Dhabi Studio",
-    area: "Musaffah M4",
-    address: "Al Hail Business Centre, Motors, Block 1, Unit 4, Musaffah M4, Abu Dhabi",
-    phone: "+971 50 632 1408",
-    href: "/locations/abu-dhabi",
-    map: "https://maps.app.goo.gl/MCGKfErJ2KsjaRbr5",
-  },
-];
 
-export default function LocationsPage() {
+export const revalidate = 3600;
+
+export default async function LocationsPage() {
+  const studios = (await getLocations()).map((l) => ({
+    title: l.name,
+    area: l.areaShort || "",
+    address: l.addressShort || l.address,
+    phone: l.phone,
+    href: `/locations/${l.slug}`,
+    map: l.mapUrl || "",
+  }));
   return (
     <main className="px-4 pb-20 pt-28 text-foreground sm:px-6">
       <div className="mx-auto max-w-6xl">

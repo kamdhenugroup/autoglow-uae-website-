@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocations } from "@/lib/cms";
 import { Icon } from "@iconify/react";
 import { GoogleReviews } from "@/components/google-reviews";
 
@@ -12,26 +13,18 @@ export const metadata: Metadata = {
   },
 };
 
-const studios = [
-  {
-    name: "AutoGlow UAE — Dubai",
-    area: "Al Quoz Industrial 2",
-    address: "Gate No. 3, Plot 1014, 22nd Street, Al Quoz, Dubai",
-    mapsUrl: "https://www.google.com/maps/place/Autoglow+UAE/@25.1415575,55.2577922,17z/data=!4m8!3m7!1s0x3e5f6908d6b071d9:0x670999a6b8b21745!8m2!3d25.1415575!4d55.2577922!9m1!1b1!16s%2Fg%2F11ldswknkz?entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
-    location: "dubai" as const,
-    detailsUrl: "/locations/dubai",
-  },
-  {
-    name: "AutoGlow — Abu Dhabi",
-    area: "Musaffah M4",
-    address: "Al Hail Business Centre, Motors, Block 1, Unit 4, Musaffah M4, Abu Dhabi",
-    mapsUrl: "https://www.google.com/maps/place/AutoGlow+Abu+Dhabi/@24.3662005,54.5196243,17z/data=!4m8!3m7!1s0x3e5e417875433bef:0x9967c984a32e9ae6!8m2!3d24.3662005!4d54.5196243!9m1!1b1!16s%2Fg%2F11xrgy9s1n?entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
-    location: "abu-dhabi" as const,
-    detailsUrl: "/locations/abu-dhabi",
-  },
-];
 
-export default function ReviewsPage() {
+export const revalidate = 3600;
+
+export default async function ReviewsPage() {
+  const studios = (await getLocations()).map((l) => ({
+    name: l.reviewsName || l.name,
+    area: l.areaShort || "",
+    address: l.addressShort || l.address,
+    mapsUrl: l.reviewsUrl || l.mapUrl || "",
+    location: l.slug,
+    detailsUrl: `/locations/${l.slug}`,
+  }));
   return (
     <main className="min-h-[70vh] px-4 py-20 text-foreground sm:px-6">
       <div className="mx-auto max-w-5xl">

@@ -195,7 +195,14 @@ const STRING_MAP: Record<string, { en: string; ar: string }> = {
   "Nissan Patrol Nismo Owner": { en: "Nissan Patrol Nismo Owner", ar: "مالك نيسان باترول نيسمو" },
 };
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+// Texts edited in the CMS replace the built-in ones; anything missing there falls back to the list above.
+export function LanguageProvider({
+  children,
+  overrides = {},
+}: {
+  children: ReactNode;
+  overrides?: Record<string, { en: string; ar: string }>;
+}) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== "undefined") {
       const savedLang = localStorage.getItem("autoglow_language") as Language;
@@ -233,6 +240,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // Translate function implementation
   const t = (arg: string | { en: any; ar: any }): any => {
     if (typeof arg === "string") {
+      const edited = overrides[arg];
+      if (edited && edited[language]) {
+        return edited[language];
+      }
       const entry = DICTIONARY[arg];
       if (entry) {
         return entry[language];

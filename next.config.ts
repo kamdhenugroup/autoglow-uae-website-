@@ -42,6 +42,13 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
+        // pictures uploaded in the CMS
+        protocol: 'https',
+        hostname: 'cms.autoglow.ae',
+        port: '',
+        pathname: '/api/media/**',
+      },
+      {
         protocol: 'https',
         hostname: 'qrzyehvzqaymtvxa.public.blob.vercel-storage.com',
         port: '',

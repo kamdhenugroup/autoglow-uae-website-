@@ -7,7 +7,6 @@ const REFRESH_MS = 60_000;
 
 type Redirect = { to: string; permanent: boolean };
 let redirects = new Map<string, Redirect>();
-let services: Set<string> | null = null;
 let lastTry = 0;
 let loading: Promise<void> | null = null;
 
@@ -26,14 +25,6 @@ async function load() {
       if (d.from && d.to) next.set(key(d.from), { to: d.to, permanent: d.permanent !== false });
     }
     redirects = next;
-    const sres = await fetch(`${API}/services?limit=500&depth=0&select%5Bslug%5D=true`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(3000),
-    });
-    if (sres.ok) {
-      const sdata = (await sres.json()) as { docs?: { slug?: string }[] };
-      services = new Set((sdata.docs ?? []).map((d) => d.slug).filter((x): x is string => !!x));
-    }
   } catch {
     // CMS unreachable: keep the last list we had.
   } finally {
@@ -50,14 +41,7 @@ export async function middleware(req: NextRequest) {
     if (first) await loading;
   }
   const r = redirects.get(key(req.nextUrl.pathname));
-  if (!r) {
-    // A service address that doesn't exist gets the normal 404 page.
-    const m = /^\/services\/([^/]+)\/?$/.exec(req.nextUrl.pathname);
-    if (m && services && !services.has(decodeURIComponent(m[1]))) {
-      return NextResponse.rewrite(new URL("/_404", req.url));
-    }
-    return NextResponse.next();
-  }
+  if (!r) return NextResponse.next();
   let dest = r.to;
   if (!/^https?:\/\//i.test(dest)) {
     const proto = req.headers.get("x-forwarded-proto")?.split(",")[0].trim() || req.nextUrl.protocol.replace(":", "");

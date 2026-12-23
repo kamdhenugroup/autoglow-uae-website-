@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/footer';
 import { WhatsAppButton } from '@/components/layout/whatsapp-button';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/components/language-provider';
+import { getTranslations } from '@/lib/cms';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { PageTransition } from '@/components/page-transition';
 import { TopProgressBar } from '@/components/top-progress-bar';
@@ -127,7 +128,8 @@ const jsonLd = {
   ]
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default async function RootLayout({children}: {children: React.ReactNode}) {
+  const translations = await getTranslations();
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
@@ -176,7 +178,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       </head>
       <body className="font-sans antialiased bg-background text-foreground transition-colors duration-200" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <LanguageProvider>
+          <LanguageProvider overrides={translations}>
             <SoundEffects />
             <PatchInsertionEffect />
             <EntryLoader />

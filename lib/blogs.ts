@@ -1,8 +1,5 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-
-const blogsDirectory = path.join(process.cwd(), 'content/blogs');
+import "server-only";
+import { cmsFetch, seed } from "@/lib/cms";
 
 export interface BlogPost {
   slug: string;
@@ -24,119 +21,87 @@ export interface BlogPost {
   ogImageAlt?: string;
   canonical?: string;
   keywords?: string[];
+  noindex?: boolean;
 }
 
-export function getAllPosts(): BlogPost[] {
-  // Ensure directory exists
-  if (!fs.existsSync(blogsDirectory)) {
-    fs.mkdirSync(blogsDirectory, { recursive: true });
-    return [];
-  }
+// Articles as stored in the CMS (blog posts used to be Markdown files with the same fields).
+type CmsPost = {
+  slug: string;
+  title: string;
+  date: string;
+  updatedOn?: string | null;
+  author?: string | null;
+  authorRole?: string | null;
+  authorAvatar?: string | null;
+  excerpt?: string | null;
+  coverImage?: string | null;
+  coverUpload?: { url?: string } | null;
+  category?: string | null;
+  tags?: { value: string }[] | string[] | null;
+  readingTime?: string | null;
+  content: string;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  ogImage?: string | null;
+  ogImageAlt?: string | null;
+  canonical?: string | null;
+  keywords?: { value: string }[] | string[] | null;
+  noindex?: boolean | null;
+};
 
-  const fileNames = fs.readdirSync(blogsDirectory);
-  const allPostsData = fileNames
-    .filter((fileName) => fileName.endsWith('.md') || fileName.endsWith('.mdx'))
-    .map((fileName) => {
-      const slug = fileName.replace(/\.(md|mdx)$/, '');
-      const fullPath = path.join(blogsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, 'utf8');
+const values = (a?: { value: string }[] | string[] | null) =>
+  a?.length ? a.map((x) => (typeof x === "string" ? x : x.value)) : undefined;
 
-      // Use gray-matter to parse the post metadata section
-      const { data, content } = matter(fileContents);
+const computedReadingTime = (content: string) => `${Math.ceil(content.split(/\s+/).length / 200)} min read`;
 
-      // Estimate reading time (approx 200 words per minute)
-      const wordCount = content.split(/\s+/).length;
-      const readingTime = `${Math.ceil(wordCount / 200)} min read`;
-
-      return {
-        slug,
-        title: data.title || 'Untitled Post',
-        date: data.date || new Date().toISOString().split('T')[0],
-        updatedAt: data.updatedAt,
-        author: data.author || 'AutoGlow Editorial Team',
-        authorRole: data.authorRole || 'Autoglow Team',
-        authorAvatar: data.authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-        excerpt: data.excerpt || '',
-        coverImage: data.coverImage || 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop',
-        category: data.category || 'Automotive Care',
-        tags: data.tags || ['PPF', 'Dubai', 'Detailing'],
-        readingTime: data.readingTime || readingTime,
-        content,
-        metaTitle: data.metaTitle,
-        metaDescription: data.metaDescription,
-        ogImage: data.ogImage,
-        ogImageAlt: data.ogImageAlt,
-        canonical: data.canonical,
-        keywords: data.keywords,
-      };
-    });
-
-  // Sort posts by date
-  return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
+function toPost(p: CmsPost, readingTime: string): BlogPost {
+  return {
+    slug: p.slug,
+    title: p.title || "Untitled Post",
+    date: p.date || new Date().toISOString().split("T")[0],
+    updatedAt: p.updatedOn || undefined,
+    author: p.author || "AutoGlow Editorial Team",
+    authorRole: p.authorRole || "Autoglow Team",
+    authorAvatar:
+      p.authorAvatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
+    excerpt: p.excerpt || "",
+    coverImage:
+      p.coverUpload?.url ||
+      p.coverImage ||
+      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop",
+    category: p.category || "Automotive Care",
+    tags: values(p.tags) || ["PPF", "Dubai", "Detailing"],
+    readingTime,
+    content: p.content,
+    metaTitle: p.metaTitle || undefined,
+    metaDescription: p.metaDescription || undefined,
+    ogImage: p.ogImage || undefined,
+    ogImageAlt: p.ogImageAlt || undefined,
+    canonical: p.canonical || undefined,
+    keywords: values(p.keywords),
+    noindex: !!p.noindex,
+  };
 }
 
-export function getPostBySlug(slug: string): BlogPost | null {
-  try {
-    const realSlug = slug.replace(/\.(md|mdx)$/, '');
-    const fullPath = path.join(blogsDirectory, `${realSlug}.md`);
-    
-    if (!fs.existsSync(fullPath)) {
-      const altPath = path.join(blogsDirectory, `${realSlug}.mdx`);
-      if (!fs.existsSync(altPath)) {
-        return null;
-      }
-      const fileContents = fs.readFileSync(altPath, 'utf8');
-      const { data, content } = matter(fileContents);
-      const wordCount = content.split(/\s+/).length;
-      return {
-        slug: realSlug,
-        title: data.title || 'Untitled Post',
-        date: data.date || new Date().toISOString().split('T')[0],
-        updatedAt: data.updatedAt,
-        author: data.author || 'AutoGlow Editorial Team',
-        authorRole: data.authorRole || 'Autoglow Team',
-        authorAvatar: data.authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-        excerpt: data.excerpt || '',
-        coverImage: data.coverImage || 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop',
-        category: data.category || 'Automotive Care',
-        tags: data.tags || ['PPF', 'Dubai', 'Detailing'],
-        readingTime: `${Math.ceil(wordCount / 200)} min read`,
-        content,
-        metaTitle: data.metaTitle,
-        metaDescription: data.metaDescription,
-        ogImage: data.ogImage,
-        ogImageAlt: data.ogImageAlt,
-        canonical: data.canonical,
-        keywords: data.keywords,
-      };
-    }
+async function cmsPosts(): Promise<CmsPost[]> {
+  if (process.env.CMS_SOURCE === "seed") return (await seed("posts")) as CmsPost[];
+  const data = await cmsFetch<{ docs: CmsPost[] }>("/posts?limit=500&depth=1&sort=-date", ["posts"]);
+  return data?.docs ?? [];
+}
 
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const { data, content } = matter(fileContents);
-    const wordCount = content.split(/\s+/).length;
+/** All articles, newest first (the list shows the reading time an editor set, or an estimate). */
+export async function getAllPosts(): Promise<BlogPost[]> {
+  // Same order as when posts were files: by file name, then newest first.
+  const posts = (await cmsPosts())
+    .slice()
+    .sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0))
+    .map((p) => toPost(p, p.readingTime || computedReadingTime(p.content)));
+  return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
 
-    return {
-      slug: realSlug,
-      title: data.title || 'Untitled Post',
-      date: data.date || new Date().toISOString().split('T')[0],
-      updatedAt: data.updatedAt,
-      author: data.author || 'AutoGlow Editorial Team',
-      authorRole: data.authorRole || 'Autoglow Team',
-      authorAvatar: data.authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-      excerpt: data.excerpt || '',
-      coverImage: data.coverImage || 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop',
-      category: data.category || 'Automotive Care',
-      tags: data.tags || ['PPF', 'Dubai', 'Detailing'],
-      readingTime: `${Math.ceil(wordCount / 200)} min read`,
-      content,
-      metaTitle: data.metaTitle,
-      metaDescription: data.metaDescription,
-      ogImage: data.ogImage,
-      ogImageAlt: data.ogImageAlt,
-      canonical: data.canonical,
-      keywords: data.keywords,
-    };
-  } catch (error) {
-    return null;
-  }
+/** One article; its page shows the estimated reading time, as before. */
+export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
+  const realSlug = slug.replace(/\.(md|mdx)$/, "");
+  const p = (await cmsPosts()).find((x) => x.slug === realSlug);
+  return p ? toPost(p, computedReadingTime(p.content)) : null;
 }

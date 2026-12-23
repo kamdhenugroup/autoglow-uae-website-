@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   keywords: "autoglow blog, ppf guide dubai, car detailing tips uae, ceramic coating abu dhabi, xpel protection",
 };
 
-export default function BlogPageIndex() {
-  const posts = getAllPosts();
+export default async function BlogPageIndex() {
+  const posts = await getAllPosts();
   const featuredPost = posts[0];
   const remainingPosts = posts.slice(1);
 

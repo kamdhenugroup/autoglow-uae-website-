@@ -88,13 +88,3 @@ export async function getTranslations(): Promise<Record<string, { en: string; ar
     : ((await cmsFetch<{ items?: { key: string; en: string; ar: string }[] }>("/globals/translations", ["translations"]))?.items ?? []);
   return Object.fromEntries(items.map((i) => [i.key, { en: i.en, ar: i.ar }]));
 }
-
-export async function getRedirect(path: string): Promise<{ to: string; permanent: boolean } | null> {
-  if (useSeed()) return null;
-  const data = await cmsFetch<{ docs: { to: string; permanent?: boolean }[] }>(
-    `/redirects?where[from][equals]=${encodeURIComponent(path)}&limit=1`,
-    ["redirects"],
-  );
-  const r = data?.docs?.[0];
-  return r ? { to: r.to, permanent: r.permanent !== false } : null;
-}

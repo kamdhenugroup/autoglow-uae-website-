@@ -57,6 +57,17 @@ export const Users: CollectionConfig = {
       },
     },
   },
+  hooks: {
+    beforeChange: [
+      // The very first account has nobody above it, so it becomes the admin.
+      async ({ data, operation, req }) => {
+        if (operation !== 'create') return data
+        const { totalDocs } = await req.payload.count({ collection: 'users', req })
+        if (totalDocs === 0) data.role = 'admin'
+        return data
+      },
+    ],
+  },
   fields: [
     { name: 'name', type: 'text' },
     {

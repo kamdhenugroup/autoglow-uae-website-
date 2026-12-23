@@ -8,6 +8,7 @@ import { Avatar } from "@usespaceui/avatars/react";
 export const metadata: Metadata = {
   title: "AutoGlow Blog | Expert Automotive Detailing & PPF Insights UAE",
   description: "Read expert articles, guides, and news on paint protection film, ceramic coatings, supercar detailing, and automotive care in Dubai and Abu Dhabi.",
+  alternates: { canonical: "/blog" },
   keywords: "autoglow blog, ppf guide dubai, car detailing tips uae, ceramic coating abu dhabi, xpel protection",
 };
 

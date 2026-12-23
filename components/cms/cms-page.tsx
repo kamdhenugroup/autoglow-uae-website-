@@ -12,7 +12,7 @@ export async function cmsPageMetadata(slug: string, fallback: Metadata = {}): Pr
     ...fallback,
     ...(p.seo?.title || fallback.title ? { title: p.seo?.title || fallback.title } : {}),
     ...(p.seo?.description || fallback.description ? { description: p.seo?.description || fallback.description } : {}),
-    ...(p.seo?.canonical ? { alternates: { canonical: p.seo.canonical } } : {}),
+    alternates: { canonical: p.seo?.canonical || `/${slug}` },
     ...(p.seo?.noindex ? { robots: { index: false, follow: true } } : {}),
     ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
   };

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: s.seo?.title || s.title,
     description: s.seo?.description || undefined,
-    ...(s.seo?.canonical ? { alternates: { canonical: s.seo.canonical } } : {}),
+    alternates: { canonical: s.seo?.canonical || `/services/${s.slug}` },
     ...(s.seo?.noindex ? { robots: { index: false, follow: true } } : {}),
     ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
   };

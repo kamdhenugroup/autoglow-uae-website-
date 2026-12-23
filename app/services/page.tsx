@@ -8,7 +8,7 @@ import { pageText } from "@/lib/page-content";
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageSeo((await getServicesPage()).seo);
+  return pageSeo((await getServicesPage()).seo, "/services");
 }
 
 export default async function ServicesIndexPage() {

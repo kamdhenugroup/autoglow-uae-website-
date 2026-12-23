@@ -5,7 +5,7 @@ import { getHomePage, pageSeo } from "@/lib/cms-pages";
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageSeo((await getHomePage()).seo);
+  return pageSeo((await getHomePage()).seo, "/");
 }
 
 export default async function Page() {

@@ -5,7 +5,7 @@ import { getGalleryPage, pageSeo } from "@/lib/cms-pages";
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageSeo((await getGalleryPage()).seo);
+  return pageSeo((await getGalleryPage()).seo, "/gallery");
 }
 
 export default async function Page() {

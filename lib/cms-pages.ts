@@ -62,12 +62,12 @@ export async function getServicesPage() {
 }
 
 /** Only what is filled in; anything left empty keeps the site-wide default. */
-export function pageSeo(seo?: CmsSeo): Metadata {
+export function pageSeo(seo: CmsSeo | undefined, path: string): Metadata {
   const image = uploadUrl(seo?.image);
   return {
     ...(seo?.title ? { title: seo.title } : {}),
     ...(seo?.description ? { description: seo.description } : {}),
-    ...(seo?.canonical ? { alternates: { canonical: seo.canonical } } : {}),
+    alternates: { canonical: seo?.canonical || path },
     ...(seo?.noindex ? { robots: { index: false, follow: true } } : {}),
     ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
   };

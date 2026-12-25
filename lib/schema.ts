@@ -1,5 +1,6 @@
 import type { CmsLocation } from "@/lib/cms";
 import type { CmsSection } from "@/lib/cms-types";
+import { hoursOf } from "@/lib/hours";
 import { absolute, SITE_URL } from "@/lib/seo";
 
 // Structured data. Everything here repeats what visitors can read on the site: the same names, addresses, phone
@@ -7,12 +8,11 @@ import { absolute, SITE_URL } from "@/lib/seo";
 export const ORG_ID = `${SITE_URL}/#organization`;
 const LOGO = `${SITE_URL}/images/autoglow-logo.png`;
 
-const HOURS = {
-  "@type": "OpeningHoursSpecification",
-  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  opens: "09:00",
-  closes: "19:00",
-};
+/** Studios with no hours on file get none, rather than a guess. */
+function hours(slug: string) {
+  const h = hoursOf(slug);
+  return h ? { openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: h.opens, closes: h.closes } } : {};
+}
 
 const CITY: Record<string, string> = { dubai: "Dubai", "abu-dhabi": "Abu Dhabi" };
 
@@ -62,7 +62,7 @@ export function siteSchema(studios: CmsLocation[]) {
         },
         ...geo(s.reviewsUrl),
         ...(s.mapUrl ? { hasMap: s.mapUrl } : {}),
-        openingHoursSpecification: HOURS,
+        ...hours(s.slug),
       })),
     ],
   };

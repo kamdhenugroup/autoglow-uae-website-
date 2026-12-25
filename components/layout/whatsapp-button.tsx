@@ -10,18 +10,23 @@ export function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const defaultMessage = encodeURIComponent("Hello AutoGlow, I would like to book a consultation.");
+  // Both studios answer the same number, so the message says which one the customer picked.
+  const message = (studio: string) => encodeURIComponent(`Hello AutoGlow ${studio}, I would like to book a consultation.`);
 
   const locations = [
     {
       name: "AutoGlow UAE - Dubai HQ",
-      phone: "+971 50 467 0081",
-      number: "971504670081",
+      phone: "+971 50 632 1408",
+      number: "971506321408",
+      studio: "Dubai",
+      key: "dubai",
     },
     {
       name: "AutoGlow - Abu Dhabi",
       phone: "+971 50 632 1408",
       number: "971506321408",
+      studio: "Abu Dhabi",
+      key: "abu_dhabi",
     },
   ];
 
@@ -64,7 +69,8 @@ export function WhatsAppButton() {
               {locations.map((loc, idx) => (
                 <a
                   key={idx}
-                  href={`https://wa.me/${loc.number}?text=${defaultMessage}`}
+                  href={`https://wa.me/${loc.number}?text=${message(loc.studio)}`}
+                  data-studio={loc.key}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {

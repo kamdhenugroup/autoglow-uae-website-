@@ -662,7 +662,7 @@
    {
     "key": "general.hours",
     "label": "Opening hours",
-    "en": "Mon - Sat: 9:00 AM - 7:00 PM (Sunday Closed)"
+    "en": "Dubai: Daily, 9:00 AM - 7:00 PM. Abu Dhabi: Mon - Sat, 10:00 AM - 7:00 PM"
    },
    {
     "key": "map.tag",
@@ -707,7 +707,7 @@
    {
     "key": "dubai.phone",
     "label": "Dubai: phone",
-    "en": "+971 50 467 0081"
+    "en": "+971 50 632 1408"
    },
    {
     "key": "dubai.short",

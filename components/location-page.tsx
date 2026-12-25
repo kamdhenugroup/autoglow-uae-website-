@@ -1,3 +1,4 @@
+import { hoursOf } from "@/lib/hours";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { DeferredMap } from "@/components/deferred-map";
@@ -112,7 +113,7 @@ export function LocationPage({ studio }: { studio: Studio }) {
           <dl className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
             <div>
               <dt className="font-semibold">When is the studio open?</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">Monday to Saturday, 9:00 AM to 7:00 PM. The studio is closed on Sunday.</dd>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">{hoursOf(studio.locationSlug)?.text ?? "Call the studio for today's hours."}</dd>
             </div>
             <div>
               <dt className="font-semibold">Do I need to book?</dt>

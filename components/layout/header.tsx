@@ -726,11 +726,7 @@ export function Header() {
                   <h5 className="font-mono text-[10px] text-muted uppercase tracking-wider mb-2">{t("nav.direct_contact")}</h5>
                   <div className="leading-relaxed space-y-1 text-xs">
                     <div>
-                      <span className="text-foreground/70 font-mono">Dubai HQ:</span>{" "}
-                      <a href="tel:+971504670081" className="hover:text-accent transition-colors font-medium">+971 50 467 0081</a>
-                    </div>
-                    <div>
-                      <span className="text-foreground/70 font-mono">Abu Dhabi:</span>{" "}
+                      <span className="text-foreground/70 font-mono">Dubai &amp; Abu Dhabi:</span>{" "}
                       <a href="tel:+971506321408" className="hover:text-accent transition-colors font-medium">+971 50 632 1408</a>
                     </div>
                     <div className="pt-1">

@@ -1,5 +1,6 @@
 "use client";
 
+import { STUDIO_HOURS } from "@/lib/hours";
 import Link from "next/link";
 import Image from "next/image";
 import { Marquee } from "@/components/ui/marquee";
@@ -41,14 +42,7 @@ export function Footer() {
             </p>
             <div className="flex flex-col gap-3 text-sm mt-4">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-mono text-foreground/70 uppercase tracking-wider">Dubai HQ:</span>
-                <a href="tel:+971504670081" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors">
-                  <Icon icon="solar:phone-calling-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
-                  <span>+971 50 467 0081</span>
-                </a>
-              </div>
-              <div className="flex flex-col gap-1 mt-1">
-                <span className="text-[11px] font-mono text-foreground/70 uppercase tracking-wider">Abu Dhabi:</span>
+                <span className="text-[11px] font-mono text-foreground/70 uppercase tracking-wider">Dubai &amp; Abu Dhabi:</span>
                 <a href="tel:+971506321408" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors">
                   <Icon icon="solar:phone-calling-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
                   <span>+971 50 632 1408</span>
@@ -66,10 +60,7 @@ export function Footer() {
               <a href="https://www.snapchat.com/add/autoglow_uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="Snapchat">
                 <Icon icon="ri:snapchat-fill" className="w-4 h-4" />
               </a>
-              <a href="https://wa.me/971504670081" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Dubai HQ" title="WhatsApp Dubai HQ">
-                <Icon icon="ri:whatsapp-line" className="w-4 h-4" />
-              </a>
-              <a href="https://wa.me/971506321408" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Abu Dhabi" title="WhatsApp Abu Dhabi">
+              <a href="https://wa.me/971506321408" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp" title="WhatsApp">
                 <Icon icon="ri:whatsapp-fill" className="w-4 h-4 text-emerald-400" />
               </a>
             </div>
@@ -201,7 +192,8 @@ export function Footer() {
                 </div>
                 <div>
                   <p className="font-medium text-foreground mb-1">{t({ en: "Hours", ar: "ساعات العمل" })}</p>
-                  <p className="text-sm text-foreground/70">{t({ en: "Mon - Sat: 9:00 AM - 7:00 PM", ar: "الإثنين - السبت: 9:00 صباحاً - 7:00 مساءً" })}</p>
+                  <p className="text-sm text-foreground/70">{t(STUDIO_HOURS.dubai.short)}</p>
+                  <p className="text-sm text-foreground/70">{t(STUDIO_HOURS["abu-dhabi"].short)}</p>
                 </div>
               </div>
             </div>

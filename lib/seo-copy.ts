@@ -35,7 +35,7 @@ export const SEO_COPY: Record<string, SeoCopy> = {
   "/contact": {
     was: "Contact AutoGlow | Book a Consultation in Dubai or Abu Dhabi",
     title: "Contact AutoGlow | Book in Dubai or Abu Dhabi",
-    description: "Call, WhatsApp or send a request to book PPF, coating, tinting or detailing at AutoGlow in Al Quoz, Dubai or Musaffah, Abu Dhabi. Open Monday to Saturday.",
+    description: "Call, WhatsApp or send a request to book PPF, coating, tinting or detailing at AutoGlow in Al Quoz, Dubai or Musaffah, Abu Dhabi. Dubai is open daily.",
   },
   "/gallery": {
     title: "PPF & Car Detailing Gallery, Dubai | AutoGlow",

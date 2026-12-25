@@ -583,7 +583,7 @@ export interface Location {
   slug: string;
   order?: number | null;
   /**
-   * As shown, e.g. +971 50 467 0081
+   * As shown, e.g. +971 50 632 1408
    */
   phone: string;
   /**

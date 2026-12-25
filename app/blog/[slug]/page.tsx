@@ -325,11 +325,11 @@ export default async function BlogPostPage({ params }: PageProps) {
               Book a Consultation
             </Link>
             <a
-              href="tel:+971504670081"
+              href="tel:+971506321408"
               className="px-6 py-3 rounded-xl bg-surface border border-border text-foreground font-semibold text-sm hover:border-accent/50 transition-all flex items-center gap-2"
             >
               <Icon icon="solar:phone-bold-duotone" className="w-4 h-4 text-accent" />
-              <span>+971 50 467 0081</span>
+              <span>+971 50 632 1408</span>
             </a>
           </div>
         </div>

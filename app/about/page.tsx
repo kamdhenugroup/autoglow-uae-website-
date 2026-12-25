@@ -17,7 +17,7 @@ export default function Page() {
       <CmsPageBody slug="about" />
       <RelatedLinks
         heading="Where to go next"
-        intro="AutoGlow is a Kamdhenu Group company with two UAE studios, in Al Quoz Industrial 2, Dubai and Musaffah M4, Abu Dhabi. Both offer the same services and are open Monday to Saturday, 9:00 AM to 7:00 PM."
+        intro="AutoGlow is a Kamdhenu Group company with two UAE studios, in Al Quoz Industrial 2, Dubai and Musaffah M4, Abu Dhabi. Both offer the same services. Dubai is open every day from 9:00 AM to 7:00 PM, Abu Dhabi from Monday to Saturday, 10:00 AM to 7:00 PM."
         links={[
           { title: "All services", href: "/services", text: "Protection, restyling, repair and detailing in one list." },
           { title: "Our studios", href: "/locations", text: "Addresses, phone numbers, hours and directions." },

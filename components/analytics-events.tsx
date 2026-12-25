@@ -7,10 +7,14 @@ import { usePathname } from "next/navigation";
 // Event names match the /packages pages so both parts of the site report the same way.
 // click_call = phone tap, whatsapp_click = direct WhatsApp chat tap (packages uses whatsapp_open after a lead).
 
-const STUDIO_BY_NUMBER: Record<string, string> = {
-  "971504670081": "dubai",
-  "971506321408": "abu_dhabi",
-};
+// Both studios share one number, so the studio comes from the link (data-studio) or the studio page it is on.
+function studioOf(a: Element, page: string) {
+  const picked = a.closest("[data-studio]")?.getAttribute("data-studio");
+  if (picked) return picked;
+  if (page.startsWith("/locations/dubai")) return "dubai";
+  if (page.startsWith("/locations/abu-dhabi")) return "abu_dhabi";
+  return "any";
+}
 
 // Meta names match the /packages pages: call taps are a custom event, WhatsApp taps are Contact.
 const META: Record<string, [string, string]> = {
@@ -44,14 +48,13 @@ export function AnalyticsEvents() {
       const page = location.pathname;
 
       if (href.startsWith("tel:")) {
-        const num = href.replace(/[^0-9]/g, "");
-        send("click_call", { studio: STUDIO_BY_NUMBER[num] || "other", link_text: text, page_path: page });
+        send("click_call", { studio: studioOf(a, page), link_text: text, page_path: page });
       } else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(href)) {
         const num = (href.match(/wa\.me\/(\d+)/) || href.match(/phone=(\d+)/) || [])[1] || "";
         if (!num) {
           send("share", { method: "whatsapp", content_type: "blog", item_id: page });
         } else {
-          send("whatsapp_click", { studio: STUDIO_BY_NUMBER[num] || "other", link_text: text, page_path: page });
+          send("whatsapp_click", { studio: studioOf(a, page), link_text: text, page_path: page });
         }
       } else if (href.startsWith("mailto:")) {
         send("email_click", { link_text: text, page_path: page });

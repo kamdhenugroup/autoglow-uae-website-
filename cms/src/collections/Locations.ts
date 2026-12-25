@@ -28,7 +28,7 @@ export const Locations: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'phone', type: 'text', required: true, admin: { width: '50%', description: 'As shown, e.g. +971 50 467 0081' } },
+                { name: 'phone', type: 'text', required: true, admin: { width: '50%', description: 'As shown, e.g. +971 50 632 1408' } },
                 { name: 'phoneHref', label: 'Phone link', type: 'text', required: true, admin: { width: '50%', description: 'tel: and the number without spaces' } },
               ],
             },

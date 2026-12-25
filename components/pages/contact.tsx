@@ -429,7 +429,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                     </a>
                     <p className="flex items-center gap-3">
                       <Icon icon="solar:phone-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
-                      <a href={telHref(tx("dubai.phone", "+971 50 467 0081"))} className="hover:text-foreground transition-colors">{tx("dubai.phone", "+971 50 467 0081")}</a>
+                      <a data-studio="dubai" href={telHref(tx("dubai.phone", "+971 50 632 1408"))} className="hover:text-foreground transition-colors">{tx("dubai.phone", "+971 50 632 1408")}</a>
                     </p>
                   </div>
                 </div>
@@ -449,7 +449,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                     </a>
                     <p className="flex items-center gap-3">
                       <Icon icon="solar:phone-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
-                      <a href={telHref(tx("abudhabi.phone", "+971 50 632 1408"))} className="hover:text-foreground transition-colors">{tx("abudhabi.phone", "+971 50 632 1408")}</a>
+                      <a data-studio="abu_dhabi" href={telHref(tx("abudhabi.phone", "+971 50 632 1408"))} className="hover:text-foreground transition-colors">{tx("abudhabi.phone", "+971 50 632 1408")}</a>
                     </p>
                   </div>
                 </div>
@@ -465,7 +465,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                 </p>
                 <p className="flex items-center gap-3">
                   <Icon icon="solar:clock-circle-bold-duotone" className="w-5 h-5 text-accent" />
-                  <span>{tx("general.hours", "Mon - Sat: 9:00 AM - 7:00 PM (Sunday Closed)")}</span>
+                  <span>{tx("general.hours", "Dubai: Daily, 9:00 AM - 7:00 PM. Abu Dhabi: Mon - Sat, 10:00 AM - 7:00 PM")}</span>
                 </p>
               </div>
             </div>

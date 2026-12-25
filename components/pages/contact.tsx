@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Icon } from "@iconify/react";
+import { EmailLink } from "@/components/email-link";
 import { DeferredMap } from "@/components/deferred-map";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { playSound } from "@/lib/sounds";
@@ -463,7 +464,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
               <div className="space-y-4 text-sm text-foreground/70">
                 <p className="flex items-center gap-3">
                   <Icon icon="solar:letter-bold-duotone" className="w-5 h-5 text-accent" />
-                  <a href={`mailto:${tx("general.email", "info@autoglow.ae")}`} className="hover:text-foreground transition-colors">{tx("general.email", "info@autoglow.ae")}</a>
+                  <EmailLink email={tx("general.email", "info@autoglow.ae")} className="hover:text-foreground transition-colors" />
                 </p>
                 <p className="flex items-center gap-3">
                   <Icon icon="solar:clock-circle-bold-duotone" className="w-5 h-5 text-accent" />

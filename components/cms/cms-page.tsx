@@ -2,20 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CmsSections } from "@/components/cms/layout-renderer";
 import { getPage } from "@/lib/cms";
+import { pageSeo } from "@/lib/cms-pages";
 
-/** Metadata for a page kept in the CMS, falling back to what the page had in code. */
-export async function cmsPageMetadata(slug: string, fallback: Metadata = {}): Promise<Metadata> {
-  const p = await getPage(slug);
-  if (!p) return fallback;
-  const image = p.seo?.image && typeof p.seo.image === "object" ? p.seo.image.url : undefined;
-  return {
-    ...fallback,
-    ...(p.seo?.title || fallback.title ? { title: p.seo?.title || fallback.title } : {}),
-    ...(p.seo?.description || fallback.description ? { description: p.seo?.description || fallback.description } : {}),
-    alternates: { canonical: p.seo?.canonical || `/${slug}` },
-    ...(p.seo?.noindex ? { robots: { index: false, follow: true } } : {}),
-    ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
-  };
+/** Search and share tags for a page kept in the CMS. */
+export async function cmsPageMetadata(slug: string): Promise<Metadata> {
+  return pageSeo((await getPage(slug))?.seo, `/${slug}`);
 }
 
 export async function CmsPageBody({ slug }: { slug: string }) {

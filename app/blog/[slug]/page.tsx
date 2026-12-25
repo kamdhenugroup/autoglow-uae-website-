@@ -1,4 +1,9 @@
-import { getPostBySlug, getAllPosts } from "@/lib/blogs";
+import { getPostBySlug, getAllPosts, type BlogPost } from "@/lib/blogs";
+import { absolute, buildMetadata } from "@/lib/seo";
+import { SEO_COPY } from "@/lib/seo-copy";
+import { breadcrumbSchema, faqSchema, ORG_ID } from "@/lib/schema";
+import { JsonLd } from "@/components/json-ld";
+import { RelatedLinks } from "@/components/related-links";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,55 +29,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolvedParams = await params;
   const post = await getPostBySlug(resolvedParams.slug);
 
-  if (!post) {
-    return {
-      title: "Post Not Found | AutoGlow Blog",
-    };
-  }
+  if (!post) return {};
 
-  return {
-    title: post.metaTitle || `${post.title} | AutoGlow Blog`,
+  return buildMetadata({
+    path: `/blog/${post.slug}`,
+    title: post.metaTitle || (SEO_COPY[`/blog/${post.slug}`] ? undefined : post.title),
     description: post.metaDescription || post.excerpt,
-    authors: [{ name: post.author }],
+    canonical: post.canonical,
+    noindex: post.noindex,
     keywords: post.keywords,
-    alternates: {
-      canonical: post.canonical || `https://autoglow.ae/blog/${post.slug}`,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    openGraph: {
-      title: post.metaTitle || post.title,
-      description: post.metaDescription || post.excerpt,
-      type: "article",
-      publishedTime: post.date,
-      authors: [post.author],
-      url: post.canonical || `https://autoglow.ae/blog/${post.slug}`,
-      images: [
-        {
-          url: post.ogImage || post.coverImage || 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop',
-          width: 1200,
-          height: 630,
-          alt: post.ogImageAlt || post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.metaTitle || post.title,
-      description: post.metaDescription || post.excerpt,
-      images: [post.ogImage || post.coverImage || 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1200&auto=format&fit=crop'],
-    },
-  };
+    image: { url: post.ogImage || post.coverImage, alt: post.ogImageAlt || post.title },
+    article: { publishedTime: post.date, modifiedTime: post.updatedAt, authors: [post.author] },
+  });
 }
-
 
 
 const markdownComponents = {
@@ -141,117 +110,28 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const jsonLd = resolvedParams.slug === 'how-to-choose-ppf-installer-dubai' ? {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": "https://autoglow.ae/blog/how-to-choose-ppf-installer-dubai#article",
-        "headline": "How to Choose a PPF Installer in Dubai: 9 Questions That Filter the Market",
-        "description": "Nine questions that separate a serious PPF installer in Dubai from the rest. Warranty registration, DAP patterns, edge tucking, bay conditions, and the red flags.",
-        "image": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785226114/Landing_page_image_iu6n8q.jpg",
-        "datePublished": "2026-08-31",
-        "dateModified": "2026-08-31",
-        "inLanguage": "en-AE",
-        "author": { "@type": "Person", "name": "Rishi Shah", "url": "https://autoglow.ae/about" },
-        "publisher": { "@id": "https://autoglow.ae/#organization" },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://autoglow.ae/blog/how-to-choose-ppf-installer-dubai"
-        },
-        "isPartOf": { "@id": "https://autoglow.ae/blog#blog" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://autoglow.ae" },
-          { "@type": "ListItem", "position": 2, "name": "Editorial", "item": "https://autoglow.ae/blog" },
-          { "@type": "ListItem", "position": 3, "name": "How to Choose a PPF Installer in Dubai" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://autoglow.ae/blog/how-to-choose-ppf-installer-dubai#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much should PPF cost in Dubai?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pricing depends on vehicle size, coverage package, film product line, and whether paint correction is required first. The material cost of premium film is broadly fixed across the market, so unusually low quotes generally reflect reduced preparation, less disassembly, or a lower tier film rather than a better deal."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does PPF have to be installed by an authorised dealer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For the manufacturer warranty to be valid, yes. XPEL requires certified installation and registration of the vehicle for warranty claims to be honoured."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is computer cut PPF better than hand cut?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Computer cut patterns remove the need to run a blade on your paint and give repeatable fitment. Skilled hand trimming can produce a better edge on complex panels. The best installers use pattern cutting as the base and hand trim selectively, and will tell you exactly where."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does a PPF installation take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A full front package is typically a full day, and full body coverage runs across several days including disassembly, preparation, installation, and cure time. A shop offering full body in a single day is compressing something."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can PPF be removed later?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Quality film is designed to be removed without damaging factory paint, which is one reason it is favoured on vehicles where resale value matters."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the PPF warranty transfer if I sell the car?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "On XPEL Ultimate Plus and Stealth, the limited warranty transfers to a subsequent owner, which is why the registration record matters."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens if my installer closes down?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Manufacturer coverage sits with the manufacturer, not the shop, provided the installation was registered. Workmanship coverage does not survive the shop. This is the practical reason to prioritise registration."
-            }
-          }
-        ]
-      }
-    ]
-  } : {
+  const path = `/blog/${post.slug}`;
+  const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${absolute(path)}#article`,
     headline: post.title,
-    description: post.excerpt,
-    image: post.coverImage,
+    description: post.metaDescription || post.excerpt,
+    image: absolute(post.ogImage || post.coverImage),
     datePublished: post.date,
-    author: {
-      "@type": "Person",
-      name: post.author,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "AutoGlow UAE",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://autoglow.ae/images/autoglow-logo.png",
-      },
-    },
+    dateModified: post.updatedAt || post.date,
+    inLanguage: "en-AE",
+    author: { "@type": "Person", name: post.author, url: absolute("/about") },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": absolute(path) },
   };
+
+  // Articles on the same subject first, then the newest ones.
+  const shared = (p: BlogPost) => p.tags.filter((t) => post.tags.includes(t)).length;
+  const related = (await getAllPosts())
+    .filter((p) => p.slug !== post.slug && !p.noindex)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, 3);
 
   const ppfFaqs: FAQItem[] = resolvedParams.slug === 'how-to-choose-ppf-installer-dubai' ? [
     {
@@ -303,10 +183,9 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <article className="min-h-screen bg-background text-foreground pt-28 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Guides", path: "/blog" }, { name: post.title, path }])} />
+      {ppfFaqs.length > 0 && <JsonLd data={faqSchema(ppfFaqs)} />}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Back Link */}
@@ -433,7 +312,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* CTA Box */}
         <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-surface/80 border border-border/80 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-          <h3 className="font-display text-2xl font-bold mb-3">Ready to Protect Your Vehicle?</h3>
+          <h2 className="font-display text-2xl font-bold mb-3">Ready to Protect Your Vehicle?</h2>
           <p className="text-foreground/70 text-sm max-w-xl mx-auto mb-6">
             Experience industry-leading XPEL paint protection film and ceramic coatings at AutoGlow Dubai & Abu Dhabi studios.
           </p>
@@ -453,6 +332,12 @@ export default async function BlogPostPage({ params }: PageProps) {
             </a>
           </div>
         </div>
+      </div>
+      <div className="mt-16">
+        <RelatedLinks
+          heading="Related guides"
+          links={related.map((r) => ({ title: r.title, href: `/blog/${r.slug}`, text: r.excerpt }))}
+        />
       </div>
     </article>
   );

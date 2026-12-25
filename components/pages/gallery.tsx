@@ -171,9 +171,9 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
                 <span className="text-[11px] font-mono text-muted uppercase tracking-wider block mb-1">
                   {item.tag}
                 </span>
-                <h3 className="text-sm font-semibold text-foreground line-clamp-2 group-hover:text-amber-500 transition-colors">
+                <h2 className="text-sm font-semibold text-foreground line-clamp-2 group-hover:text-amber-500 transition-colors">
                   {item.title}
-                </h3>
+                </h2>
               </div>
 
               <div className="pt-2 border-t border-border flex items-center justify-between">

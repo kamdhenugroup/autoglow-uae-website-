@@ -33,8 +33,12 @@ const services = [
 ] as const;
 
 export function LocationPage({ studio }: { studio: Studio }) {
+  const other =
+    studio.locationSlug === "dubai"
+      ? { lead: "Customers in Abu Dhabi can visit the", label: "Musaffah M4 studio", href: "/locations/abu-dhabi" }
+      : { lead: "Customers in Dubai can visit the", label: "Al Quoz Industrial 2 studio", href: "/locations/dubai" };
   return (
-    <main className="px-4 pb-20 pt-28 text-foreground sm:px-6">
+    <div className="px-4 pb-20 pt-28 text-foreground sm:px-6">
       <div className="mx-auto max-w-7xl">
         <nav className="mb-8 flex items-center gap-2 text-xs font-mono text-muted" aria-label="Breadcrumb">
           <Link href="/" className="transition-colors hover:text-foreground">Home</Link>
@@ -103,6 +107,34 @@ export function LocationPage({ studio }: { studio: Studio }) {
           </section>
         </div>
 
+        <section className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <h2 className="font-display text-2xl font-bold">Before you visit</h2>
+          <dl className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
+            <div>
+              <dt className="font-semibold">When is the studio open?</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">Monday to Saturday, 9:00 AM to 7:00 PM. The studio is closed on Sunday.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Do I need to book?</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">
+                Call {studio.phone} or <Link href="/contact" className="text-accent underline underline-offset-4">send a request</Link> first, so the team can plan the right service and time for your car.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">How do I get a price?</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">
+                Share the make, model and the service you want. The final quote depends on the car, its condition and the coverage you choose. The <Link href="/blog/ppf-cost-dubai-quote-guide" className="text-accent underline underline-offset-4">PPF quote guide</Link> explains what changes it.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Is there another studio?</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground/65">
+                Yes. {other.lead} <Link href={other.href} className="text-accent underline underline-offset-4">{other.label}</Link>, with the same services and hours.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
         <div className="mt-8 rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -116,6 +148,6 @@ export function LocationPage({ studio }: { studio: Studio }) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

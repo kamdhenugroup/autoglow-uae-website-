@@ -7,7 +7,10 @@ import { Footer } from '@/components/layout/footer';
 import { WhatsAppButton } from '@/components/layout/whatsapp-button';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/components/language-provider';
-import { getTranslations } from '@/lib/cms';
+import { getLocations, getTranslations } from '@/lib/cms';
+import { SEO_COPY } from '@/lib/seo-copy';
+import { siteSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/json-ld';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { PageTransition } from '@/components/page-transition';
 import { TopProgressBar } from '@/components/top-progress-bar';
@@ -34,12 +37,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://autoglow.ae'),
-  title: {
-    default: 'AutoGlow | Premium Paint Protection Film, Ceramic Coating & Detailing UAE',
-    template: '%s | AutoGlow Car Care Dubai & Abu Dhabi',
-  },
-  description: 'Precision auto detailing, XPEL Paint Protection Film (PPF), Permagard ceramic coatings, GlanzPro nanocoatings, vinyl wrapping, and window tinting in Dubai & Abu Dhabi.',
+  metadataBase: new URL('https://autoglow.ae'),
+  title: SEO_COPY['/'].title,
+  description: SEO_COPY['/'].description,
   keywords: [
     'AutoGlow',
     'Paint Protection Film Dubai',
@@ -68,68 +68,10 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_AE',
-    url: 'https://autoglow.ae',
-    siteName: 'AutoGlow Car Care',
-    title: 'AutoGlow | Premium Paint Protection Film & Detailing UAE',
-    description: 'Precision auto detailing, XPEL PPF, Permagard ceramic coatings, and GlanzPro surface protection in Dubai & Abu Dhabi.',
-    images: [
-      {
-        url: '/images/autoglow-logo.png',
-        width: 1670,
-        height: 532,
-        alt: 'AutoGlow Premium Surface Protection UAE',
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AutoGlow | Premium Paint Protection & Detailing UAE',
-    description: 'XPEL PPF, Permagard Ceramic Coatings, GlanzPro Nanotechnology & Luxury Detailing in Dubai & Abu Dhabi.',
-    images: ['/images/autoglow-logo.png'],
-  }
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  'name': 'AutoGlow Car Care Expert',
-  'image': 'https://autoglow.ae/images/autoglow-logo.png',
-  'url': 'https://autoglow.ae',
-  'email': 'info@autoglow.ae',
-  'telephone': '+971506321408',
-  'priceRange': '$$$',
-  'address': {
-    '@type': 'PostalAddress',
-    'streetAddress': 'Gate No.3 - Plot No. 1014 22nd St, Al Qouz Industrial Second',
-    'addressLocality': 'Dubai',
-    'addressRegion': 'Dubai',
-    'addressCountry': 'AE'
-  },
-  'geo': {
-    '@type': 'GeoCoordinates',
-    'latitude': 25.1275,
-    'longitude': 55.2281
-  },
-  'openingHoursSpecification': {
-    '@type': 'OpeningHoursSpecification',
-    'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    'opens': '08:00',
-    'closes': '20:00'
-  },
-  'sameAs': [
-    'https://www.instagram.com/autoglowcarcare/',
-    'https://www.instagram.com/glanzpro.film/'
-  ]
 };
 
 export default async function RootLayout({children}: {children: React.ReactNode}) {
-  const translations = await getTranslations();
+  const [translations, studios] = await Promise.all([getTranslations(), getLocations()]);
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
@@ -171,10 +113,7 @@ export default async function RootLayout({children}: {children: React.ReactNode}
             `,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteSchema(studios)} />
       </head>
       <body className="font-sans antialiased bg-background text-foreground transition-colors duration-200" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

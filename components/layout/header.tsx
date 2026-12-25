@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { EmailLink } from "@/components/email-link";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Icon } from "@iconify/react";
@@ -730,7 +731,7 @@ export function Header() {
                       <a href="tel:+971506321408" className="hover:text-accent transition-colors font-medium">+971 50 632 1408</a>
                     </div>
                     <div className="pt-1">
-                      <a href="mailto:info@autoglow.ae" className="hover:text-accent transition-colors">info@autoglow.ae</a>
+                      <EmailLink email="info@autoglow.ae" className="hover:text-accent transition-colors" />
                     </div>
                   </div>
                 </div>

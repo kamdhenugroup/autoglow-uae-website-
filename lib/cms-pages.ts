@@ -2,6 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { cmsFetch } from "@/lib/cms";
 import type { CmsMedia, CmsSeo } from "@/lib/cms-types";
+import { buildMetadata } from "@/lib/seo";
 import type { GalleryItem, HomeContent, PageTexts } from "@/lib/page-content";
 
 type Upload = CmsMedia | number | string;
@@ -61,14 +62,14 @@ export async function getServicesPage() {
   return { texts: d.wording ?? [], cards: d.cards ?? [], seo: d.seo };
 }
 
-/** Only what is filled in; anything left empty keeps the site-wide default. */
+/** Search and share tags for a page whose SEO fields live in the CMS. */
 export function pageSeo(seo: CmsSeo | undefined, path: string): Metadata {
-  const image = uploadUrl(seo?.image);
-  return {
-    ...(seo?.title ? { title: seo.title } : {}),
-    ...(seo?.description ? { description: seo.description } : {}),
-    alternates: { canonical: seo?.canonical || path },
-    ...(seo?.noindex ? { robots: { index: false, follow: true } } : {}),
-    ...(image ? { openGraph: { images: [{ url: image }] } } : {}),
-  };
+  return buildMetadata({
+    path,
+    title: seo?.title,
+    description: seo?.description,
+    canonical: seo?.canonical,
+    noindex: seo?.noindex,
+    image: uploadUrl(seo?.image),
+  });
 }

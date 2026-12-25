@@ -3,14 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
 import { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 import { Avatar } from "@usespaceui/avatars/react";
 
-export const metadata: Metadata = {
-  title: "AutoGlow Blog | Expert Automotive Detailing & PPF Insights UAE",
-  description: "Read expert articles, guides, and news on paint protection film, ceramic coatings, supercar detailing, and automotive care in Dubai and Abu Dhabi.",
-  alternates: { canonical: "/blog" },
-  keywords: "autoglow blog, ppf guide dubai, car detailing tips uae, ceramic coating abu dhabi, xpel protection",
-};
+export const metadata: Metadata = buildMetadata({ path: "/blog" });
 
 export default async function BlogPageIndex() {
   const posts = await getAllPosts();
@@ -19,6 +17,7 @@ export default async function BlogPageIndex() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20">
+      <JsonLd data={breadcrumbSchema([{ name: "Guides", path: "/blog" }])} />
       {/* Hero Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-16 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono uppercase tracking-widest mb-4">
@@ -37,7 +36,7 @@ export default async function BlogPageIndex() {
         {posts.length === 0 ? (
           <div className="text-center py-20 bg-surface/40 border border-border rounded-2xl">
             <Icon icon="solar:document-add-linear" className="w-12 h-12 text-foreground/40 mx-auto mb-4" />
-            <h3 className="font-display text-xl font-bold mb-2">No Articles Published Yet</h3>
+            <h2 className="font-display text-xl font-bold mb-2">No Articles Published Yet</h2>
             <p className="text-foreground/60 text-sm max-w-md mx-auto">
               Our marketing and editorial team are preparing in-depth guides. Drop markdown files in <code className="font-mono text-accent">content/blogs/</code> to publish instantly!
             </p>
@@ -104,10 +103,10 @@ export default async function BlogPageIndex() {
             {/* Remaining Posts Grid */}
             {remainingPosts.length > 0 && (
               <div>
-                <h3 className="font-display text-2xl font-bold mb-8 flex items-center gap-3">
+                <h2 className="font-display text-2xl font-bold mb-8 flex items-center gap-3">
                   <Icon icon="solar:layers-bold-duotone" className="w-6 h-6 text-accent" />
                   Latest Articles
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {remainingPosts.map((post) => (
                     <Link

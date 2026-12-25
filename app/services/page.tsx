@@ -4,6 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { getServicesPage, pageSeo } from "@/lib/cms-pages";
 import { pageText } from "@/lib/page-content";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import { RelatedLinks } from "@/components/related-links";
 
 export const revalidate = 3600;
 
@@ -16,6 +19,7 @@ export default async function ServicesIndexPage() {
   const tx = pageText(page.texts);
   return (
     <div className="flex flex-col w-full">
+      <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
       <ScrollReveal as="section" className="scroll-mt-24 pt-32 pb-20 md:pt-48 md:pb-32 bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
@@ -45,9 +49,9 @@ export default async function ServicesIndexPage() {
                   </div>
                   <ArrowRight className="w-5 h-5 text-foreground/20 group-hover:text-accent transition-colors" />
                 </div>
-                <h3 className="font-display font-medium text-xl mb-3 group-hover:text-foreground text-foreground/90">
+                <h2 className="font-display font-medium text-xl mb-3 group-hover:text-foreground text-foreground/90">
                   {service.title}
-                </h3>
+                </h2>
                 <p className="text-sm text-foreground/50 leading-relaxed mt-auto">
                   {service.description}
                 </p>
@@ -58,6 +62,18 @@ export default async function ServicesIndexPage() {
           </div>
         </div>
       </ScrollReveal>
+      <RelatedLinks
+        heading="Not sure which service you need?"
+        intro="Start with what worries you most. Stone chips and sand point to paint protection film. Fading, water marks and hard cleaning point to ceramic coating. Swirl marks need paint correction first, because film and coating both seal in whatever is underneath. Heat in the cabin is a job for window tinting. If you want a new color you can reverse later, compare vinyl wrapping with peelable paint. The team inspects the car before recommending anything, and both studios offer the same services."
+        links={[
+          { title: "PPF or ceramic coating?", href: "/blog/ppf-vs-ceramic-coating-uae", text: "What each one protects against, side by side." },
+          { title: "What decides a PPF quote", href: "/blog/ppf-cost-dubai-quote-guide", text: "Film, coverage, car size and paint condition." },
+          { title: "UAE window tint law", href: "/blog/uae-window-tint-law-2026-what-is-actually-legal", text: "What is legal before you book a tint." },
+          { title: "Dubai studio", href: "/locations/dubai", text: "Al Quoz Industrial 2: address, hours and directions." },
+          { title: "Abu Dhabi studio", href: "/locations/abu-dhabi", text: "Musaffah M4: address, hours and directions." },
+          { title: "Book a consultation", href: "/contact", text: "Send your car and the service you have in mind." },
+        ]}
+      />
     </div>
   );
 }

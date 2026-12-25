@@ -17,52 +17,6 @@ export function HomePage({ content }: { content: HomeContent }) {
   const pick = (en: string, arabic?: string | null) => (language === "ar" && arabic ? arabic : en);
   return (
     <div className="flex flex-col w-full">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "AutomotiveBusiness",
-            "name": "AutoGlow",
-            "description": "Precision engineering and premium surface protection for vehicles and properties in UAE.",
-            "url": "https://autoglow.ae", // NOTE TO OWNER: Update real URL
-            "telephone": "+971506321408",
-            "email": "info@autoglow.ae",
-            "logo": "https://autoglow.ae/images/autoglow-logo.png",
-            "priceRange": "$$$",
-            "openingHoursSpecification": [
-              {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                "opens": "09:00",
-                "closes": "19:00"
-              }
-            ],
-            "location": [
-              {
-                "@type": "Place",
-                "name": "AUTOGLOW UAE - Dubai HQ",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Gate No.3 - Plot No. 1014 22nd St, Al Qouz Industrial Second",
-                  "addressLocality": "Dubai",
-                  "addressCountry": "AE"
-                }
-              },
-              {
-                "@type": "Place",
-                "name": "AUTOGLOW - Abu Dhabi",
-                "address": {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Al Hail Business Centre, Motors - Block-1 Unit-4, Musaffah M4",
-                  "addressLocality": "Abu Dhabi",
-                  "addressCountry": "AE"
-                }
-              }
-            ]
-          })
-        }}
-      />
       {/* Hero Section */}
       <ScrollReveal as="section" className="scroll-mt-24 relative h-[90vh] min-h-[600px] flex items-center overflow-hidden bg-black">
         {/* Background Video */}

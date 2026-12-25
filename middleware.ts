@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { legacyTarget } from "@/lib/legacy-redirects";
 
 // Redirects set up in the CMS. The list is kept in memory and refreshed every minute,
 // so pages that are not redirected are never slowed down by a CMS lookup.
@@ -33,22 +34,27 @@ async function load() {
 }
 
 export async function middleware(req: NextRequest) {
-  if (process.env.CMS_SOURCE === "seed") return NextResponse.next();
-  if (Date.now() - lastTry > REFRESH_MS) {
+  if (process.env.CMS_SOURCE !== "seed" && Date.now() - lastTry > REFRESH_MS) {
     const first = lastTry === 0;
     lastTry = Date.now();
     loading ??= load();
     if (first) await loading;
   }
-  const r = redirects.get(key(req.nextUrl.pathname));
-  if (!r) return NextResponse.next();
-  let dest = r.to;
-  if (!/^https?:\/\//i.test(dest)) {
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host;
-    const proto = /^(localhost|127\.)/.test(host) ? "http" : "https";
-    dest = `${proto}://${host}${dest.startsWith("/") ? "" : "/"}${dest}`;
-  }
-  return NextResponse.redirect(dest, r.permanent ? 308 : 307);
+
+  // One address per page: old address, extra slash and www are all settled in a single redirect.
+  const { pathname, search } = req.nextUrl;
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0].trim() || req.nextUrl.protocol.replace(":", "");
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host;
+  const bareHost = host.replace(/^www\./i, "");
+  const path = key(pathname);
+  const rule = redirects.get(path);
+  const target = rule?.to ?? legacyTarget(path);
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+
+  if (!target && clean === pathname && bareHost === host) return NextResponse.next();
+  const dest = target ?? clean + search;
+  const url = /^https?:\/\//i.test(dest) ? dest : `${proto}://${bareHost}${dest.startsWith("/") ? "" : "/"}${dest}`;
+  return NextResponse.redirect(url, rule && !rule.permanent ? 307 : 308);
 }
 
 export const config = {

@@ -40,7 +40,7 @@ export function DeferredMap({
           <Icon icon="solar:map-point-bold-duotone" className="h-6 w-6" aria-hidden="true" />
         </span>
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Location preview</p>
-        <h3 className="mt-2 font-display text-lg font-bold text-white">{title}</h3>
+        <p className="mt-2 font-display text-lg font-bold text-white">{title}</p>
         <p className="mt-2 text-sm leading-relaxed text-zinc-300">{address}</p>
         <p className="mt-2 text-xs text-zinc-400">Load the map when you’re ready to view the location in Google Maps.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">

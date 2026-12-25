@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Marquee } from "@/components/ui/marquee";
 import { Icon } from "@iconify/react";
 import { useLanguage } from "@/components/language-provider";
+import { EmailLink } from "@/components/email-link";
 
 export function Footer() {
   const { t, language } = useLanguage();
@@ -52,10 +53,10 @@ export function Footer() {
                   <span>+971 50 632 1408</span>
                 </a>
               </div>
-              <a href="mailto:info@autoglow.ae" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors mt-1">
+              <span className="flex items-center gap-2 mt-1">
                 <Icon icon="solar:letter-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
-                <span>info@autoglow.ae</span>
-              </a>
+                <EmailLink email="info@autoglow.ae" className="text-foreground hover:text-muted transition-colors" />
+              </span>
             </div>
             <div className="flex items-center gap-4 mt-2">
               <a href="https://www.instagram.com/autoglow.uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition-colors" aria-label="Instagram">
@@ -76,10 +77,10 @@ export function Footer() {
             <div className="mt-6 pt-6 border-t border-border/60 flex flex-col gap-5">
               {/* Our In-House Brand */}
               <div className="flex flex-col gap-2.5">
-                <h4 className="font-mono text-[10px] text-purple-400 uppercase tracking-widest font-semibold flex items-center gap-1.5">
+                <p className="font-mono text-[10px] text-purple-400 uppercase tracking-widest font-semibold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
                   {t({ en: "Our Brand", ar: "علامتنا التجارية" })}
-                </h4>
+                </p>
                 <div className="flex flex-wrap items-center gap-3" dir="ltr" style={{ direction: 'ltr' }}>
                   <Link href="/glanzpro" className="flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-purple-500/40 hover:border-purple-500/80 transition-colors shadow-md select-none group" dir="ltr" style={{ direction: 'ltr' }}>
                     <Image
@@ -97,9 +98,9 @@ export function Footer() {
 
               {/* Official Partners */}
               <div className="flex flex-col gap-2.5">
-                <h4 className="font-mono text-[10px] text-muted uppercase tracking-widest font-semibold">
+                <p className="font-mono text-[10px] text-muted uppercase tracking-widest font-semibold">
                   {t("footer.official_partners")}
-                </h4>
+                </p>
                 <div className="flex flex-wrap items-center gap-3" dir="ltr" style={{ direction: 'ltr' }}>
                   {/* XPEL Badge */}
                   <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 text-white shadow-xs select-none" dir="ltr" style={{ direction: 'ltr' }}>
@@ -163,10 +164,10 @@ export function Footer() {
             
             {/* Studios / Locations */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("nav.studios")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("nav.studios")}</p>
               <div className="flex flex-col gap-6">
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">{t({ en: "Dubai HQ", ar: "المقر الرئيسي بدبي" })}</h4>
+                  <p className="font-medium text-foreground mb-2">{t({ en: "Dubai HQ", ar: "المقر الرئيسي بدبي" })}</p>
                   <a
                     href="https://maps.app.goo.gl/jysz6nVVBeTLsmz56"
                     target="_blank"
@@ -182,7 +183,7 @@ export function Footer() {
                   <Link href="/locations/dubai" className="mt-2 inline-flex text-xs text-accent underline underline-offset-4">{language === "ar" ? "تفاصيل استوديو دبي" : "Dubai studio details"}</Link>
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">{t({ en: "Abu Dhabi", ar: "أبوظبي" })}</h4>
+                  <p className="font-medium text-foreground mb-2">{t({ en: "Abu Dhabi", ar: "أبوظبي" })}</p>
                   <a
                     href="https://maps.app.goo.gl/MCGKfErJ2KsjaRbr5"
                     target="_blank"
@@ -198,7 +199,7 @@ export function Footer() {
                   <Link href="/locations/abu-dhabi" className="mt-2 inline-flex text-xs text-accent underline underline-offset-4">{language === "ar" ? "تفاصيل استوديو أبوظبي" : "Abu Dhabi studio details"}</Link>
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-1">{t({ en: "Hours", ar: "ساعات العمل" })}</h4>
+                  <p className="font-medium text-foreground mb-1">{t({ en: "Hours", ar: "ساعات العمل" })}</p>
                   <p className="text-sm text-foreground/60">{t({ en: "Mon - Sat: 9:00 AM - 7:00 PM", ar: "الإثنين - السبت: 9:00 صباحاً - 7:00 مساءً" })}</p>
                 </div>
               </div>
@@ -206,7 +207,7 @@ export function Footer() {
 
             {/* Protection & Restyling */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("Protection & Restyling")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("Protection & Restyling")}</p>
               <ul className="flex flex-col gap-3 text-sm">
                 <li><Link href="/services/paint-protection-film" className="text-foreground/60 hover:text-foreground transition-colors">{t("Paint Protection Film")}</Link></li>
                 <li><Link href="/services/ceramic-coating" className="text-foreground/60 hover:text-foreground transition-colors">{t("Ceramic & Graphene Coating")}</Link></li>
@@ -219,7 +220,7 @@ export function Footer() {
 
             {/* Correction, Repair & Detailing */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("Repair & Detailing")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("Repair & Detailing")}</p>
               <ul className="flex flex-col gap-3 text-sm">
                 <li><Link href="/services/paint-correction" className="text-foreground/60 hover:text-foreground transition-colors">{t("Paint Correction & Polishing")}</Link></li>
                 <li><Link href="/services/body-shop" className="text-foreground/60 hover:text-foreground transition-colors">{t("Body Shop & Collision Repair")}</Link></li>
@@ -233,6 +234,21 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        <nav aria-label="Site" className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-foreground/60">
+          {[
+            ["All services", "/services"],
+            ["Studios", "/locations"],
+            ["Gallery", "/gallery"],
+            ["Reviews", "/reviews"],
+            ["Guides", "/blog"],
+            ["About", "/about"],
+            ["Contact", "/contact"],
+          ].map(([label, href]) => (
+            <Link key={href} href={href} className="hover:text-foreground transition-colors">{label}</Link>
+          ))}
+          <a href="/packages/" className="hover:text-foreground transition-colors">Packages and prices</a>
+        </nav>
 
         <div className="border-t border-border pt-8 pb-24 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-foreground/40">

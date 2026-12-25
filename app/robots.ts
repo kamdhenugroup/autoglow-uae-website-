@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://autoglow.ae';
+  const baseUrl = SITE_URL;
 
   return {
     rules: {
@@ -9,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    // the package pages are a separate build on the same domain, with their own sitemap
+    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/packages/sitemap.xml`],
   };
 }

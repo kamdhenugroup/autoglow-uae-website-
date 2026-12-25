@@ -7,7 +7,7 @@ import { RelatedLinks } from "@/components/related-links";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Metadata } from "next";
@@ -191,7 +191,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Back Link */}
         <Link 
           href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-foreground/60 hover:text-accent transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-foreground/70 hover:text-accent transition-colors mb-8"
         >
           <Icon icon="solar:arrow-left-linear" className="w-4 h-4" />
           <span>Back to Journal</span>
@@ -199,7 +199,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Header Details */}
         <div className="mb-8">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-foreground/60 mb-4">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-foreground/70 mb-4">
             <span className="px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-medium uppercase tracking-wider">
               {post.category}
             </span>
@@ -225,7 +225,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
               <div>
                 <div className="font-semibold text-sm">{post.author}</div>
-                <div className="text-xs text-foreground/50 font-mono">{post.authorRole}</div>
+                <div className="text-xs text-foreground/70 font-mono">{post.authorRole}</div>
               </div>
             </div>
 
@@ -259,6 +259,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             alt={post.ogImageAlt || post.title}
             fill
             priority
+            sizes="(max-width: 900px) 100vw, 860px"
             className="object-cover"
             referrerPolicy="no-referrer"
           />
@@ -297,7 +298,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Tags */}
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 mt-12 pt-8 border-t border-border">
-            <span className="text-xs font-mono text-foreground/50 uppercase tracking-widest mr-2">Tags:</span>
+            <span className="text-xs font-mono text-foreground/70 uppercase tracking-widest mr-2">Tags:</span>
             {post.tags.map((tag, idx) => (
               <span
                 key={idx}

@@ -11,11 +11,12 @@ import { getLocations, getTranslations } from '@/lib/cms';
 import { SEO_COPY } from '@/lib/seo-copy';
 import { siteSchema } from '@/lib/schema';
 import { JsonLd } from '@/components/json-ld';
+import { MotionProvider } from '@/components/motion-provider';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { PageTransition } from '@/components/page-transition';
 import { TopProgressBar } from '@/components/top-progress-bar';
 import { GrainTexture } from '@/components/ui/grain-texture';
-import { EntryLoader } from '@/components/ui/entry-loader';
+import { RevealObserver } from '@/components/reveal-observer';
 import { SoundEffects } from '@/components/sound-effects';
 import { CookieBanner } from '@/components/cookie-banner';
 import { AnalyticsEvents } from '@/components/analytics-events';
@@ -34,6 +35,7 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -75,8 +77,9 @@ export default async function RootLayout({children}: {children: React.ReactNode}
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-5M4ZMJNZJR"></script>
+        {/* Google Analytics, Meta Pixel and Clarity. Calls are queued from the first moment, and each tool sends
+            its queue once loaded: Analytics right after the page, the other two on the first touch, scroll or key,
+            or 3 seconds after the page has loaded, so none of them slows the page down. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -92,24 +95,28 @@ export default async function RootLayout({children}: {children: React.ReactNode}
               } catch (e) {}
               if (['autoglow.ae', 'www.autoglow.ae'].indexOf(location.hostname) < 0) agCfg.traffic_type = 'internal';
               gtag('config', 'G-5M4ZMJNZJR', agCfg);
+              window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments)};
               if (!agCfg.traffic_type) {
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
                 fbq('init', '1376715417782723');
                 fbq('track', 'PageView');
               }
-            `,
-          }}
-        />
-        {/* Microsoft Clarity */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "y03ngen2k4");
+              (function(){
+                var add = function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s)};
+                var ev = ['pointerdown','touchstart','keydown','scroll','mousemove'], done = false;
+                var rest = function(){
+                  if (done) return; done = true;
+                  ev.forEach(function(e){removeEventListener(e, rest, true)});
+                  if (!agCfg.traffic_type) add('https://connect.facebook.net/en_US/fbevents.js');
+                  add('https://www.clarity.ms/tag/y03ngen2k4');
+                };
+                ev.forEach(function(e){addEventListener(e, rest, {capture:true, passive:true})});
+                var after = function(){
+                  setTimeout(function(){add('https://www.googletagmanager.com/gtag/js?id=G-5M4ZMJNZJR')}, 200);
+                  setTimeout(rest, 3000);
+                };
+                if (document.readyState === 'complete') after(); else addEventListener('load', after);
+              })();
             `,
           }}
         />
@@ -120,9 +127,10 @@ export default async function RootLayout({children}: {children: React.ReactNode}
           <LanguageProvider overrides={translations}>
             <SoundEffects />
             <PatchInsertionEffect />
-            <EntryLoader />
+            <RevealObserver />
             <GrainTexture />
             <TopProgressBar />
+            <MotionProvider>
             <SmoothScroll>
               <Header />
               <PageTransition>
@@ -135,6 +143,7 @@ export default async function RootLayout({children}: {children: React.ReactNode}
               <CookieBanner />
               <AnalyticsEvents />
             </SmoothScroll>
+            </MotionProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

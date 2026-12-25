@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { DeferredMap } from "@/components/deferred-map";
 
 type Studio = {
@@ -81,7 +81,7 @@ export function LocationPage({ studio }: { studio: Studio }) {
             <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-accent">Find the studio</p>
             <h2 className="mb-2 font-display text-xl font-bold">{studio.area}</h2>
             <p className="text-sm leading-relaxed text-foreground/65">{studio.address}</p>
-            <p className="mt-4 text-xs leading-relaxed text-foreground/45">{studio.routeNote}</p>
+            <p className="mt-4 text-xs leading-relaxed text-foreground/70">{studio.routeNote}</p>
           </section>
 
           <section className="rounded-2xl border border-border bg-surface p-6">
@@ -140,7 +140,7 @@ export function LocationPage({ studio }: { studio: Studio }) {
             <div>
               <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-accent">AutoGlow work</p>
               <h2 className="font-display text-2xl font-bold">Browse the combined gallery</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/60">The gallery shows work from AutoGlow across both studios. Photos are kept together and are not attributed to an individual branch.</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/70">The gallery shows work from AutoGlow across both studios. Photos are kept together and are not attributed to an individual branch.</p>
             </div>
             <Link href="/gallery" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold transition hover:border-accent hover:text-accent">
               View gallery <Icon icon="solar:gallery-wide-bold-duotone" className="h-4 w-4" aria-hidden="true" />

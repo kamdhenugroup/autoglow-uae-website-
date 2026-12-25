@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { InstagramFacade } from "@/components/instagram-facade";
 import { YouTubeFacade } from "@/components/youtube-facade";
 import { pageText, type GalleryItem, type PageTexts } from "@/lib/page-content";
@@ -104,7 +104,7 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
               onClick={() => setCategoryFilter(cat.key as any)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 categoryFilter === cat.key
-                  ? "bg-amber-500/10 border border-amber-500/40 text-amber-500"
+                  ? "bg-amber-500/10 border border-amber-500/40 text-amber-800 dark:text-amber-500"
                   : "bg-surface/60 border border-border/80 text-muted hover:text-foreground"
               }`}
             >
@@ -116,7 +116,7 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
 
       {/* Gallery Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {filteredItems.map((item) => (
+        {filteredItems.map((item, index) => (
           <div
             key={item.id}
             className="group relative flex flex-col bg-surface border border-border rounded-2xl overflow-hidden hover:border-foreground/30 transition-all shadow-sm hover:shadow-md"
@@ -131,6 +131,7 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
                   src={item.src!}
                   alt={item.title}
                   fill
+                  priority={index < 2}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -190,7 +191,7 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
                 ) : (
                   <button
                     onClick={() => setActiveItem(item)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-500 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-500 hover:underline"
                   >
                     <Icon icon="solar:gallery-wide-bold" className="w-3.5 h-3.5" />
                     View Photo
@@ -332,7 +333,7 @@ export function GalleryPage({ texts, items }: { texts: PageTexts; items: Gallery
                   href="https://www.instagram.com/autoglow.uae/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-amber-500 hover:underline font-medium"
+                  className="inline-flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-500 hover:underline font-medium"
                 >
                   See more photos on Instagram
                   <Icon icon="solar:export-linear" className="w-3.5 h-3.5" />

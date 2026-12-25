@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
 import { RelatedLinks } from "@/components/related-links";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { GoogleReviews } from "@/components/google-reviews";
 
 export const metadata: Metadata = buildMetadata({ path: "/reviews" });
@@ -62,7 +62,7 @@ export default async function ReviewsPage() {
           ))}
         </div>
 
-        <p className="mt-7 text-xs leading-relaxed text-foreground/45">
+        <p className="mt-7 text-xs leading-relaxed text-foreground/70">
           Review content, ratings and author details are shown on Google Maps at the original source.
         </p>
       </div>

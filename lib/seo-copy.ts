@@ -10,6 +10,18 @@ export const SEO_COPY: Record<string, SeoCopy> = {
     title: "PPF, Ceramic Coating & Car Detailing in Dubai | AutoGlow",
     description: "Paint protection film, ceramic coating, window tinting and detailing at AutoGlow studios in Al Quoz, Dubai and Musaffah, Abu Dhabi. Book a consultation.",
   },
+  "/ar": {
+    title: "حماية وتلميع السيارات في دبي وأبوظبي | AutoGlow",
+    description: "أفلام حماية الطلاء PPF والطلاء السيراميكي وتظليل النوافذ وتلميع السيارات في استوديوهات AutoGlow في القوز بدبي ومصفح بأبوظبي. احجز استشارتك الآن.",
+  },
+  "/ar/privacy": {
+    title: "سياسة الخصوصية | AutoGlow الإمارات",
+    description: "كيف تجمع AutoGlow الإمارات معلوماتك الشخصية وتستخدمها وتحميها عند زيارة موقع autoglow.ae أو حجز خدمة في استوديو دبي أو استوديو أبوظبي.",
+  },
+  "/ar/terms": {
+    title: "شروط الخدمة | AutoGlow الإمارات",
+    description: "شروط استخدام موقع autoglow.ae وحجز خدمات حماية الطلاء والتلميع والإصلاح في استوديوهات AutoGlow في دبي وأبوظبي، بما في ذلك الضمان والمواعيد.",
+  },
   "/glanzpro": {
     was: "GlanzPro | Advanced Surface Protection & High-Gloss Coatings",
     title: "GlanzPro Ceramic & Graphene Coating UAE | AutoGlow",

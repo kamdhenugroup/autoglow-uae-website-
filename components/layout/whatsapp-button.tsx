@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { playSound } from "@/lib/sounds";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 
 export function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,7 +39,7 @@ export function WhatsAppButton() {
     <div className="fixed bottom-6 right-6 z-40" ref={menuRef}>
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -84,7 +85,7 @@ export function WhatsAppButton() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import {
   ArrowRight, CheckCircle2, Droplets, Eye, Shield, ShieldAlert, Sparkles, Sun, Wrench, Palette, Building, Key, Clock,
 } from "lucide-react";

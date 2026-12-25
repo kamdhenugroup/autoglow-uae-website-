@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { EmailLink } from "@/components/email-link";
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Icon } from "@iconify/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { Icon } from "@/components/icon";
 
 const SERVICES_PROTECTION = [
   {
@@ -419,6 +420,7 @@ export function Header() {
         <Link href="/" className="flex items-center shrink-0">
           <Image
             src="/images/autoglow-logo.png"
+            sizes="180px"
             alt="AutoGlow Car Care Expert"
             width={1670}
             height={532}
@@ -428,7 +430,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navbar (Inline) */}
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-6 2xl:gap-8 shrink-0">
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-8 shrink-0">
           {/* Services Tab with Hover Mega-Menu */}
           <div 
             className="relative h-20 flex items-center"
@@ -440,19 +442,19 @@ export function Header() {
               aria-expanded={isServicesOpen}
             >
               {t("nav.services")}
-              <motion.div
+              <m.div
                 animate={{ rotate: isServicesOpen ? 180 : 0 }}
                 transition={{ duration: 0.2, ease: "easeInOut" }}
                 className="flex items-center justify-center"
               >
                 <Icon icon="solar:alt-arrow-down-linear" className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
-              </motion.div>
+              </m.div>
             </button>
 
             {/* Mega-Menu Panel */}
             <AnimatePresence>
               {isServicesOpen && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -476,7 +478,7 @@ export function Header() {
                             <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors leading-none mb-1">
                               {t(service.title)}
                             </p>
-                            <p className="text-xs text-foreground/50 leading-normal">
+                            <p className="text-xs text-foreground/70 leading-normal">
                               {t(service.description)}
                             </p>
                           </div>
@@ -502,7 +504,7 @@ export function Header() {
                             <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors leading-none mb-1">
                               {t(service.title)}
                             </p>
-                            <p className="text-xs text-foreground/50 leading-normal">
+                            <p className="text-xs text-foreground/70 leading-normal">
                               {t(service.description)}
                             </p>
                           </div>
@@ -510,7 +512,7 @@ export function Header() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -559,16 +561,16 @@ export function Header() {
         </nav>
 
         {/* Desktop Search + ThemeToggle + Action Button */}
-        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5 shrink-0">
+        <div className="hidden xl:flex items-center gap-2.5 2xl:gap-5 shrink-0">
           <button
             onClick={() => setIsSearchOpen(true)}
             data-cuelume-press="tick"
-            className="flex items-center gap-1.5 xl:gap-2 px-2.5 py-1.5 xl:px-3 xl:py-2 text-xs text-foreground/50 hover:text-foreground/80 bg-foreground/[0.03] hover:bg-foreground/[0.06] border border-border/80 rounded-md transition-all cursor-pointer select-none font-medium whitespace-nowrap"
+            className="flex items-center gap-1.5 xl:gap-2 px-2.5 py-1.5 xl:px-3 xl:py-2 text-xs text-foreground/70 hover:text-foreground/80 bg-foreground/[0.03] hover:bg-foreground/[0.06] border border-border/80 rounded-md transition-all cursor-pointer select-none font-medium whitespace-nowrap"
           >
-            <Icon icon="solar:magnifer-linear" className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-foreground/40 shrink-0" />
-            <span className="hidden xl:inline">{t("nav.search")}...</span>
-            <span className="xl:hidden">{t("nav.search")}</span>
-            <span className="hidden xl:inline-block font-mono text-[10px] bg-foreground/[0.06] px-1.5 py-0.5 rounded text-foreground/40 border border-border/30">/</span>
+            <Icon icon="solar:magnifer-linear" className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-foreground/70 shrink-0" />
+            <span className="hidden 2xl:inline">{t("nav.search")}...</span>
+            <span className="2xl:hidden">{t("nav.search")}</span>
+            <span className="hidden 2xl:inline-block font-mono text-[10px] bg-foreground/[0.06] px-1.5 py-0.5 rounded text-foreground/70 border border-border/30">/</span>
           </button>
 
           <LanguageToggle />
@@ -583,7 +585,7 @@ export function Header() {
         </div>
 
         {/* Mobile Menu & Search Trigger Toggle */}
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="xl:hidden flex items-center gap-2">
           <button 
             onClick={() => setIsSearchOpen(true)}
             className="text-foreground p-2"
@@ -607,7 +609,7 @@ export function Header() {
       {/* Full Screen Overlay Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <m.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -626,6 +628,7 @@ export function Header() {
                 <Link onClick={() => setIsOpen(false)} href="/" className="flex items-center">
                   <Image
                     src="/images/autoglow-logo.png"
+                    sizes="180px"
                     alt="AutoGlow Car Care Expert"
                     width={1670}
                     height={532}
@@ -674,7 +677,7 @@ export function Header() {
                             <Link 
                               href={sub.href}
                               onClick={() => setIsOpen(false)}
-                              className="text-sm text-foreground/60 hover:text-accent hover:translate-x-1 transition-all flex items-center gap-2.5 py-0.5 group"
+                              className="text-sm text-foreground/70 hover:text-accent hover:translate-x-1 transition-all flex items-center gap-2.5 py-0.5 group"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-accent/40 group-hover:bg-accent shrink-0 transition-colors" />
                               <span className="truncate">{t(sub.label)}</span>
@@ -688,7 +691,7 @@ export function Header() {
               </div>
 
               {/* Contact / Location Footer inside overlay */}
-              <div className="border-t border-border/40 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-foreground/50 shrink-0">
+              <div className="border-t border-border/40 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-foreground/70 shrink-0">
                 <div>
                   <h5 className="font-mono text-[10px] text-muted uppercase tracking-wider mb-2">{t({ en: "Dubai HQ", ar: "المقر الرئيسي بدبي" })}</h5>
                   <a
@@ -723,11 +726,11 @@ export function Header() {
                   <h5 className="font-mono text-[10px] text-muted uppercase tracking-wider mb-2">{t("nav.direct_contact")}</h5>
                   <div className="leading-relaxed space-y-1 text-xs">
                     <div>
-                      <span className="text-foreground/50 font-mono">Dubai HQ:</span>{" "}
+                      <span className="text-foreground/70 font-mono">Dubai HQ:</span>{" "}
                       <a href="tel:+971504670081" className="hover:text-accent transition-colors font-medium">+971 50 467 0081</a>
                     </div>
                     <div>
-                      <span className="text-foreground/50 font-mono">Abu Dhabi:</span>{" "}
+                      <span className="text-foreground/70 font-mono">Abu Dhabi:</span>{" "}
                       <a href="tel:+971506321408" className="hover:text-accent transition-colors font-medium">+971 50 632 1408</a>
                     </div>
                     <div className="pt-1">
@@ -737,14 +740,14 @@ export function Header() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Interactive Command Palette Search Modal */}
       <AnimatePresence>
         {isSearchOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -752,7 +755,7 @@ export function Header() {
             className="fixed inset-0 z-[100] bg-black/50 dark:bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] sm:pt-[12vh] px-4"
             onClick={() => setIsSearchOpen(false)}
           >
-            <motion.div
+            <m.div
               initial={{ scale: 0.96, y: -12, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.96, y: -12, opacity: 0 }}
@@ -888,8 +891,8 @@ export function Header() {
                   <span className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold">AutoGlow Command Center</span>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

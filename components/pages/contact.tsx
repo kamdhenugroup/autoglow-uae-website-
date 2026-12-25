@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { EmailLink } from "@/components/email-link";
 import { DeferredMap } from "@/components/deferred-map";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -53,21 +53,17 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
     message: "",
   });
 
-  useEffect(() => {
-    setFormStartTime(Date.now());
+  useEffect(() => setFormStartTime(Date.now()), []);
 
-    // Load reCAPTCHA v3 script dynamically
-    if (RECAPTCHA_SITE_KEY && typeof window !== "undefined") {
-      const scriptId = "recaptcha-v3-script";
-      if (!document.getElementById(scriptId)) {
-        const script = document.createElement("script");
-        script.id = scriptId;
-        script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-        script.async = true;
-        document.head.appendChild(script);
-      }
-    }
-  }, []);
+  // The spam check is large, so it loads when someone starts on the form, not with the page.
+  const loadRecaptcha = () => {
+    if (!RECAPTCHA_SITE_KEY || document.getElementById("recaptcha-v3-script")) return;
+    const script = document.createElement("script");
+    script.id = "recaptcha-v3-script";
+    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+    script.async = true;
+    document.head.appendChild(script);
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -183,7 +179,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                   <Icon icon="solar:check-circle-bold-duotone" className="w-10 h-10" />
                 </div>
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 mb-3">
+                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20 mb-3">
                     {tx("done.tag", "Inquiry Received")}
                   </span>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
@@ -205,7 +201,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
+              <form onSubmit={handleSubmit} onFocus={loadRecaptcha} onPointerDown={loadRecaptcha} className="space-y-5 relative z-10">
                 <div className="border-b border-border/80 pb-4">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -225,7 +221,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
 
                 {/* Preferred Studio Location Tile Picker */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60 flex items-center justify-between">
+                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70 flex items-center justify-between">
                     <span>1. Preferred Studio Location</span>
                     <span className="text-accent text-[10px]">UAE</span>
                   </label>
@@ -247,7 +243,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold text-foreground font-mono uppercase tracking-wider truncate">Dubai HQ</div>
-                        <div className="text-[11px] text-foreground/60 font-sans truncate">Al Quoz Industrial 2</div>
+                        <div className="text-[11px] text-foreground/70 font-sans truncate">Al Quoz Industrial 2</div>
                       </div>
                     </button>
 
@@ -268,7 +264,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold text-foreground font-mono uppercase tracking-wider truncate">Abu Dhabi Studio</div>
-                        <div className="text-[11px] text-foreground/60 font-sans truncate">Musaffah M4</div>
+                        <div className="text-[11px] text-foreground/70 font-sans truncate">Musaffah M4</div>
                       </div>
                     </button>
                   </div>
@@ -277,7 +273,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                 {/* Personal Information Inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Full Name *</label>
+                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Full Name *</label>
                     <input
                       required
                       name="name"
@@ -290,7 +286,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Phone Number *</label>
+                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Phone Number *</label>
                     <input
                       required
                       name="phone"
@@ -305,7 +301,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Email Address *</label>
+                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Email Address *</label>
                     <input
                       required
                       name="email"
@@ -318,7 +314,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Vehicle Model *</label>
+                    <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Vehicle Model *</label>
                     <input
                       required
                       name="vehicle"
@@ -333,15 +329,16 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
 
                 {/* Primary Service Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Primary Service *</label>
+                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Primary Service *</label>
                   <select
+                    aria-label="Primary service"
                     required
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
                     className="w-full bg-surface border border-border/80 rounded-xl px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition-all cursor-pointer font-medium"
                   >
-                    <option value="" disabled className="text-foreground/40">Select service...</option>
+                    <option value="" disabled className="text-foreground/70">Select service...</option>
                     {SERVICES.map((s, i) => (
                       <option key={i} value={s} className="bg-background text-foreground py-1">
                         {s}
@@ -351,7 +348,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/60">Consultation Notes / Requests</label>
+                  <label className="text-[11px] font-mono uppercase tracking-widest text-foreground/70">Consultation Notes / Requests</label>
                   <textarea
                     rows={3}
                     name="message"
@@ -382,7 +379,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                       Protected by <span className="font-semibold text-foreground">reCAPTCHA v3</span>
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
                     Active
                   </span>
                 </div>
@@ -396,7 +393,7 @@ export function ContactPage({ texts }: { texts: PageTexts }) {
                   {!isSubmitting && <Icon icon="solar:arrow-right-linear" className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />}
                 </button>
 
-                <p className="text-[10px] text-foreground/50 text-center leading-relaxed">
+                <p className="text-[10px] text-foreground/70 text-center leading-relaxed">
                   This form is protected by reCAPTCHA and the Google{" "}
                   <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
                     Privacy Policy

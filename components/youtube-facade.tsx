@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 
 export function YouTubeFacade({
   videoId,

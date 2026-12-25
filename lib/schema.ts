@@ -70,11 +70,11 @@ export function siteSchema(studios: CmsLocation[]) {
 
 export type Crumb = { name: string; path: string };
 
-export function breadcrumbSchema(items: Crumb[]) {
+export function breadcrumbSchema(items: Crumb[], home = "/") {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "/" }, ...items].map((c, i) => ({
+    itemListElement: [{ name: home === "/ar" ? "الرئيسية" : "Home", path: home }, ...items].map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,

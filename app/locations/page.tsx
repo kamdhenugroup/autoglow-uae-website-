@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
 import { RelatedLinks } from "@/components/related-links";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 
 export const metadata: Metadata = buildMetadata({ path: "/locations" });
 
@@ -49,7 +49,7 @@ export default async function LocationsPage() {
             </article>
           ))}
         </div>
-        <p className="mt-8 text-sm text-foreground/55">Both studios share the same service menu and public hours: Monday to Saturday, 9:00 AM–7:00 PM. The combined project gallery is available on the <Link href="/gallery" className="text-accent underline underline-offset-4">AutoGlow gallery</Link>.</p>
+        <p className="mt-8 text-sm text-foreground/70">Both studios share the same service menu and public hours: Monday to Saturday, 9:00 AM–7:00 PM. The combined project gallery is available on the <Link href="/gallery" className="text-accent underline underline-offset-4">AutoGlow gallery</Link>.</p>
       </div>
     </div>
     <RelatedLinks

@@ -1,9 +1,9 @@
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 
 export function GoogleReviews({ mapsUrl }: { mapsUrl: string }) {
   return (
     <div className="mt-7 border-t border-border/70 pt-6">
-      <p className="mb-4 text-sm leading-relaxed text-foreground/60">
+      <p className="mb-4 text-sm leading-relaxed text-foreground/70">
         Open this studio’s Google listing to read the latest reviews, ratings and author details.
       </p>
       <a
@@ -16,7 +16,7 @@ export function GoogleReviews({ mapsUrl }: { mapsUrl: string }) {
         Read Google reviews
         <Icon icon="solar:arrow-up-right-linear" className="h-4 w-4" aria-hidden="true" />
       </a>
-      <p className="mt-3 text-xs leading-relaxed text-foreground/45">
+      <p className="mt-3 text-xs leading-relaxed text-foreground/70">
         Reviews open on Google Maps, where you can see the original feedback and context.
       </p>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import ReactMarkdown from "react-markdown";
-import { motion } from "motion/react";
 import { EmailLink } from "@/components/email-link";
 import { useLanguage } from "@/components/language-provider";
 
@@ -13,12 +12,7 @@ export function LegalBody({ legal }: { legal: Legal }) {
   const isRtl = language === "ar";
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="space-y-8"
-      >
+      <div className="rise-in space-y-8">
         <div className="border-b border-border pb-8">
           <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
             {isRtl ? legal.titleAr : legal.titleEn}
@@ -47,7 +41,7 @@ export function LegalBody({ legal }: { legal: Legal }) {
             {(isRtl ? legal.bodyAr : legal.bodyEn) || ""}
           </ReactMarkdown>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

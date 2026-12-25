@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ARABIC, englishPath, isArabicPath } from "@/lib/arabic";
 import { SEO_COPY } from "@/lib/seo-copy";
 
 export const SITE_URL = "https://autoglow.ae";
@@ -41,15 +42,17 @@ export function buildMetadata({ path, title, description, canonical, noindex, im
   const d = (useCopy ? copy.description : description || copy?.description) || undefined;
   const url = absolute(canonical || path);
   const img = image ? (typeof image === "string" ? { url: image, alt: t } : { alt: t, ...image }) : SHARE_IMAGE;
+  const en = englishPath(path);
+  const languages = ARABIC[en] ? { "en-AE": absolute(en), "ar-AE": absolute(ARABIC[en]), "x-default": absolute(en) } : undefined;
   return {
     title: { absolute: t },
     description: d,
     ...(keywords?.length ? { keywords } : {}),
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: article ? "article" : "website",
-      locale: "en_AE",
+      locale: isArabicPath(path) ? "ar_AE" : "en_AE",
       siteName: SITE_NAME,
       url,
       title: t,

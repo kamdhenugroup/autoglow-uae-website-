@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
-import { Icon } from "@iconify/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { Icon } from "@/components/icon";
 
 export function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
@@ -63,7 +64,7 @@ export function CookieBanner() {
       {/* Cookie Banner */}
       <AnimatePresence>
         {showBanner && (
-          <motion.div
+          <m.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
@@ -76,11 +77,11 @@ export function CookieBanner() {
                   <Icon icon="solar:shield-keyhole-bold-duotone" className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-base mb-1">Cookie & Privacy Notice</h4>
+                  <p className="font-display font-bold text-base mb-1">Cookie & Privacy Notice</p>
                   <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
                     We use cookies to enhance your experience, analyze our traffic, and serve tailored content. By continuing to browse, you agree to our use of cookies. Read our{" "}
-                    <Link href="/privacy" className="text-accent underline hover:text-accent/80">Privacy Policy</Link> and{" "}
-                    <Link href="/terms" className="text-accent underline hover:text-accent/80">Terms of Service</Link>.
+                    <Link href="/privacy" className="text-white underline hover:text-white/80">Privacy Policy</Link> and{" "}
+                    <Link href="/terms" className="text-white underline hover:text-white/80">Terms of Service</Link>.
                   </p>
                 </div>
               </div>
@@ -100,7 +101,7 @@ export function CookieBanner() {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -108,7 +109,7 @@ export function CookieBanner() {
       <AnimatePresence>
         {showPreferencesModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <motion.div
+            <m.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -196,7 +197,7 @@ export function CookieBanner() {
                   Save Preferences
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

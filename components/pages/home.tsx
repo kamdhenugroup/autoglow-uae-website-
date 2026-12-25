@@ -3,8 +3,8 @@
 import "@/components/patch-insertion-effect";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
-import { Icon } from "@iconify/react";
+import { HeroVideo } from "@/components/hero-video";
+import { Icon } from "@/components/icon";
 
 import { Marquee } from "@/components/ui/marquee";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -21,15 +21,7 @@ export function HomePage({ content }: { content: HomeContent }) {
       <ScrollReveal as="section" className="scroll-mt-24 relative h-[90vh] min-h-[600px] flex items-center overflow-hidden bg-black">
         {/* Background Video */}
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute top-0 left-0 w-full h-full object-cover scale-[1.01]"
-          >
-            <source src={content.heroVideo} type="video/webm" />
-          </video>
+          <HeroVideo src={content.heroVideo} />
           {/* High-contrast overlays for readability and smooth bottom fading */}
           <div className="absolute inset-0 bg-black/65 z-[1]" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-black/40 z-[2]" />
@@ -37,11 +29,8 @@ export function HomePage({ content }: { content: HomeContent }) {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col items-center justify-center text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-5xl flex flex-col items-center"
+          <div
+            className="rise-in max-w-5xl flex flex-col items-center"
           >
             <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-wider text-white mb-8 uppercase select-none leading-[1.05] drop-shadow-md">
               <span className="block">{t("hero.title.line1")}</span>
@@ -63,7 +52,7 @@ export function HomePage({ content }: { content: HomeContent }) {
                 <Icon icon="solar:arrow-right-linear" className="w-5 h-5" />
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </ScrollReveal>
 
@@ -163,7 +152,7 @@ export function HomePage({ content }: { content: HomeContent }) {
             <div className="group relative bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between shadow-xl">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6 pb-6 border-b border-zinc-800">
-                  <svg viewBox="0 0 340 75" className="h-8 w-auto" aria-label="Permagard Automotive">
+                  <svg viewBox="0 0 340 75" className="h-8 w-auto" direction="ltr" role="img" aria-label="Permagard Automotive">
                     <defs>
                       <linearGradient id="pg-red-home" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#FF4D4D" />
@@ -287,7 +276,7 @@ export function HomePage({ content }: { content: HomeContent }) {
               <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-8">
                 {t("trust.title")}
               </h2>
-              <p className="text-foreground/60 text-lg leading-relaxed mb-10">
+              <p className="text-foreground/70 text-lg leading-relaxed mb-10">
                 {t("trust.desc")}
               </p>
               
@@ -342,7 +331,7 @@ export function HomePage({ content }: { content: HomeContent }) {
                 </p>
                 <div>
                   <p className="font-medium text-foreground">{pick(testimonial.name, testimonial.nameAr)}</p>
-                  <p className="text-xs text-foreground/40 mt-1">{pick(testimonial.vehicle, testimonial.vehicleAr)}</p>
+                  <p className="text-xs text-foreground/70 mt-1">{pick(testimonial.vehicle, testimonial.vehicleAr)}</p>
                 </div>
               </div>
             ))}
@@ -360,7 +349,7 @@ export function HomePage({ content }: { content: HomeContent }) {
             <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-4">
               {tx("ai.title", "Ask AI About AutoGlow", "اسأل الذكاء الاصطناعي عن أوتوجلو")}
             </h2>
-            <p className="text-foreground/60 text-base md:text-lg leading-relaxed">
+            <p className="text-foreground/70 text-base md:text-lg leading-relaxed">
               {tx("ai.desc", "Research our XPEL accreditation, GlanzPro nanocoatings, and studio facilities independently across leading artificial intelligence platforms.", "استكشف اعتمادنا من XPEL، وطلاء جلانزبرو، ومرافق استوديوهاتنا عبر أشهر منصات الذكاء الاصطناعي بكل استقلالية.")}
             </p>
           </div>
@@ -420,12 +409,12 @@ export function HomePage({ content }: { content: HomeContent }) {
                       <div className="w-12 h-12 rounded-xl bg-surface border border-border flex items-center justify-center text-foreground group-hover:border-accent/50 group-hover:bg-accent/10 group-hover:text-accent transition-all duration-300">
                         <Icon icon={ai.icon} className="w-6 h-6" />
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-surface border border-border/80 flex items-center justify-center text-foreground/40 group-hover:text-accent group-hover:border-accent/40 group-hover:bg-accent/10 transition-all">
+                      <div className="w-8 h-8 rounded-full bg-surface border border-border/80 flex items-center justify-center text-foreground/70 group-hover:text-accent group-hover:border-accent/40 group-hover:bg-accent/10 transition-all">
                         <Icon icon="solar:arrow-right-up-linear" className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </div>
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono text-foreground/40 uppercase tracking-widest block mb-1">
+                      <span className="text-[10px] font-mono text-foreground/70 uppercase tracking-widest block mb-1">
                         {ai.provider}
                       </span>
                       <h3 className="font-display text-lg font-bold group-hover:text-accent transition-colors">

@@ -52,7 +52,7 @@ export default async function ServicesIndexPage() {
                 <h2 className="font-display font-medium text-xl mb-3 group-hover:text-foreground text-foreground/90">
                   {service.title}
                 </h2>
-                <p className="text-sm text-foreground/50 leading-relaxed mt-auto">
+                <p className="text-sm text-foreground/70 leading-relaxed mt-auto">
                   {service.description}
                 </p>
               </Link>

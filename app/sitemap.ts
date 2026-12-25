@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blogs';
 import { getServices } from '@/lib/cms';
 import { SITE_URL } from '@/lib/seo';
+import { ARABIC } from '@/lib/arabic';
 
 // Rebuild the sitemap at most five minutes after a request sees it as stale.
 export const revalidate = 300;
@@ -36,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog',
     '/privacy',
     '/terms',
+    ...Object.values(ARABIC),
   ];
 
   // Service pages come from the CMS, so a new service is listed as soon as it is published.

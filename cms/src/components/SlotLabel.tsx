@@ -54,3 +54,23 @@ export function TranslationLabel() {
     </span>
   )
 }
+
+export function PageTextLabel() {
+  const { data } = useRowLabel<{ label?: string; en?: string }>()
+  return (
+    <span>
+      <strong>{data?.label || 'Text'}</strong>
+      <span style={{ opacity: 0.6 }}> · {clip(data?.en)}</span>
+    </span>
+  )
+}
+
+export function TitleLabel() {
+  const { data, rowNumber } = useRowLabel<{ title?: string; name?: string; kind?: string }>()
+  return (
+    <span>
+      <strong>{clip(data?.title || data?.name, 80) || `Item ${(rowNumber ?? 0) + 1}`}</strong>
+      {data?.kind ? <span style={{ opacity: 0.6 }}> · {data.kind}</span> : null}
+    </span>
+  )
+}

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Marquee } from "@/components/ui/marquee";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { useLanguage } from "@/components/language-provider";
+import { EmailLink } from "@/components/email-link";
 
 export function Footer() {
   const { t, language } = useLanguage();
@@ -28,46 +29,47 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src="/images/autoglow-logo.png"
+                sizes="180px"
                 alt="AutoGlow Car Care Expert"
                 width={1670}
                 height={532}
                 className="h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-foreground/60 leading-relaxed max-w-xs">
+            <p className="text-sm text-foreground/70 leading-relaxed max-w-xs">
               {t("footer.brand_desc")}
             </p>
             <div className="flex flex-col gap-3 text-sm mt-4">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-mono text-foreground/50 uppercase tracking-wider">Dubai HQ:</span>
+                <span className="text-[11px] font-mono text-foreground/70 uppercase tracking-wider">Dubai HQ:</span>
                 <a href="tel:+971504670081" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors">
                   <Icon icon="solar:phone-calling-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
                   <span>+971 50 467 0081</span>
                 </a>
               </div>
               <div className="flex flex-col gap-1 mt-1">
-                <span className="text-[11px] font-mono text-foreground/50 uppercase tracking-wider">Abu Dhabi:</span>
+                <span className="text-[11px] font-mono text-foreground/70 uppercase tracking-wider">Abu Dhabi:</span>
                 <a href="tel:+971506321408" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors">
                   <Icon icon="solar:phone-calling-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
                   <span>+971 50 632 1408</span>
                 </a>
               </div>
-              <a href="mailto:info@autoglow.ae" className="flex items-center gap-2 text-foreground hover:text-muted transition-colors mt-1">
+              <span className="flex items-center gap-2 mt-1">
                 <Icon icon="solar:letter-bold-duotone" className="w-5 h-5 text-accent shrink-0" />
-                <span>info@autoglow.ae</span>
-              </a>
+                <EmailLink email="info@autoglow.ae" className="text-foreground hover:text-muted transition-colors" />
+              </span>
             </div>
             <div className="flex items-center gap-4 mt-2">
-              <a href="https://www.instagram.com/autoglow.uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/autoglow.uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="Instagram">
                 <Icon icon="ri:instagram-line" className="w-4 h-4" />
               </a>
-              <a href="https://www.snapchat.com/add/autoglow_uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition-colors" aria-label="Snapchat">
+              <a href="https://www.snapchat.com/add/autoglow_uae" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="Snapchat">
                 <Icon icon="ri:snapchat-fill" className="w-4 h-4" />
               </a>
-              <a href="https://wa.me/971504670081" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Dubai HQ" title="WhatsApp Dubai HQ">
+              <a href="https://wa.me/971504670081" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Dubai HQ" title="WhatsApp Dubai HQ">
                 <Icon icon="ri:whatsapp-line" className="w-4 h-4" />
               </a>
-              <a href="https://wa.me/971506321408" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Abu Dhabi" title="WhatsApp Abu Dhabi">
+              <a href="https://wa.me/971506321408" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-colors" aria-label="WhatsApp Abu Dhabi" title="WhatsApp Abu Dhabi">
                 <Icon icon="ri:whatsapp-fill" className="w-4 h-4 text-emerald-400" />
               </a>
             </div>
@@ -76,10 +78,10 @@ export function Footer() {
             <div className="mt-6 pt-6 border-t border-border/60 flex flex-col gap-5">
               {/* Our In-House Brand */}
               <div className="flex flex-col gap-2.5">
-                <h4 className="font-mono text-[10px] text-purple-400 uppercase tracking-widest font-semibold flex items-center gap-1.5">
+                <p className="font-mono text-[10px] text-purple-700 dark:text-purple-400 uppercase tracking-widest font-semibold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
                   {t({ en: "Our Brand", ar: "علامتنا التجارية" })}
-                </h4>
+                </p>
                 <div className="flex flex-wrap items-center gap-3" dir="ltr" style={{ direction: 'ltr' }}>
                   <Link href="/glanzpro" className="flex items-center gap-3.5 px-5 py-3 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-purple-500/40 hover:border-purple-500/80 transition-colors shadow-md select-none group" dir="ltr" style={{ direction: 'ltr' }}>
                     <Image
@@ -97,9 +99,9 @@ export function Footer() {
 
               {/* Official Partners */}
               <div className="flex flex-col gap-2.5">
-                <h4 className="font-mono text-[10px] text-muted uppercase tracking-widest font-semibold">
+                <p className="font-mono text-[10px] text-muted uppercase tracking-widest font-semibold">
                   {t("footer.official_partners")}
-                </h4>
+                </p>
                 <div className="flex flex-wrap items-center gap-3" dir="ltr" style={{ direction: 'ltr' }}>
                   {/* XPEL Badge */}
                   <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-950 dark:bg-zinc-900 border border-zinc-800 text-white shadow-xs select-none" dir="ltr" style={{ direction: 'ltr' }}>
@@ -163,15 +165,15 @@ export function Footer() {
             
             {/* Studios / Locations */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("nav.studios")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("nav.studios")}</p>
               <div className="flex flex-col gap-6">
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">{t({ en: "Dubai HQ", ar: "المقر الرئيسي بدبي" })}</h4>
+                  <p className="font-medium text-foreground mb-2">{t({ en: "Dubai HQ", ar: "المقر الرئيسي بدبي" })}</p>
                   <a
                     href="https://maps.app.goo.gl/jysz6nVVBeTLsmz56"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-foreground/60 hover:text-accent transition-colors leading-relaxed block"
+                    className="text-sm text-foreground/70 hover:text-accent transition-colors leading-relaxed block"
                   >
                     {language === "ar" ? (
                       <>بوابة رقم 3 - قطعة 1014 شارع 22<br />القوز الصناعية الثانية - دبي، الإمارات</>
@@ -182,12 +184,12 @@ export function Footer() {
                   <Link href="/locations/dubai" className="mt-2 inline-flex text-xs text-accent underline underline-offset-4">{language === "ar" ? "تفاصيل استوديو دبي" : "Dubai studio details"}</Link>
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">{t({ en: "Abu Dhabi", ar: "أبوظبي" })}</h4>
+                  <p className="font-medium text-foreground mb-2">{t({ en: "Abu Dhabi", ar: "أبوظبي" })}</p>
                   <a
                     href="https://maps.app.goo.gl/MCGKfErJ2KsjaRbr5"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-foreground/60 hover:text-accent transition-colors leading-relaxed block"
+                    className="text-sm text-foreground/70 hover:text-accent transition-colors leading-relaxed block"
                   >
                     {language === "ar" ? (
                       <>مركز الهائل للأعمال، مصفح M4<br />بلوك 1 وحدة 4 - أبوظبي، الإمارات</>
@@ -198,44 +200,60 @@ export function Footer() {
                   <Link href="/locations/abu-dhabi" className="mt-2 inline-flex text-xs text-accent underline underline-offset-4">{language === "ar" ? "تفاصيل استوديو أبوظبي" : "Abu Dhabi studio details"}</Link>
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-1">{t({ en: "Hours", ar: "ساعات العمل" })}</h4>
-                  <p className="text-sm text-foreground/60">{t({ en: "Mon - Sat: 9:00 AM - 7:00 PM", ar: "الإثنين - السبت: 9:00 صباحاً - 7:00 مساءً" })}</p>
+                  <p className="font-medium text-foreground mb-1">{t({ en: "Hours", ar: "ساعات العمل" })}</p>
+                  <p className="text-sm text-foreground/70">{t({ en: "Mon - Sat: 9:00 AM - 7:00 PM", ar: "الإثنين - السبت: 9:00 صباحاً - 7:00 مساءً" })}</p>
                 </div>
               </div>
             </div>
 
             {/* Protection & Restyling */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("Protection & Restyling")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("Protection & Restyling")}</p>
               <ul className="flex flex-col gap-3 text-sm">
-                <li><Link href="/services/paint-protection-film" className="text-foreground/60 hover:text-foreground transition-colors">{t("Paint Protection Film")}</Link></li>
-                <li><Link href="/services/ceramic-coating" className="text-foreground/60 hover:text-foreground transition-colors">{t("Ceramic & Graphene Coating")}</Link></li>
-                <li><Link href="/services/window-tinting" className="text-foreground/60 hover:text-foreground transition-colors">{t("Window Tinting")}</Link></li>
-                <li><Link href="/services/vinyl-wrapping" className="text-foreground/60 hover:text-foreground transition-colors">{t("Vinyl Wrapping & Customization")}</Link></li>
-                <li><Link href="/services/peelable-paint" className="text-foreground/60 hover:text-foreground transition-colors">{t("Peelable Paint")}</Link></li>
-                <li><Link href="/services/commercial-residential" className="text-foreground/60 hover:text-foreground transition-colors">{t("Commercial & Residential Surface Protection")}</Link></li>
+                <li><Link href="/services/paint-protection-film" className="text-foreground/70 hover:text-foreground transition-colors">{t("Paint Protection Film")}</Link></li>
+                <li><Link href="/services/ceramic-coating" className="text-foreground/70 hover:text-foreground transition-colors">{t("Ceramic & Graphene Coating")}</Link></li>
+                <li><Link href="/services/window-tinting" className="text-foreground/70 hover:text-foreground transition-colors">{t("Window Tinting")}</Link></li>
+                <li><Link href="/services/vinyl-wrapping" className="text-foreground/70 hover:text-foreground transition-colors">{t("Vinyl Wrapping & Customization")}</Link></li>
+                <li><Link href="/services/peelable-paint" className="text-foreground/70 hover:text-foreground transition-colors">{t("Peelable Paint")}</Link></li>
+                <li><Link href="/services/commercial-residential" className="text-foreground/70 hover:text-foreground transition-colors">{t("Commercial & Residential Surface Protection")}</Link></li>
               </ul>
             </div>
 
             {/* Correction, Repair & Detailing */}
             <div className="flex flex-col gap-6">
-              <h3 className="font-mono text-xs text-muted uppercase tracking-widest">{t("Repair & Detailing")}</h3>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest">{t("Repair & Detailing")}</p>
               <ul className="flex flex-col gap-3 text-sm">
-                <li><Link href="/services/paint-correction" className="text-foreground/60 hover:text-foreground transition-colors">{t("Paint Correction & Polishing")}</Link></li>
-                <li><Link href="/services/body-shop" className="text-foreground/60 hover:text-foreground transition-colors">{t("Body Shop & Collision Repair")}</Link></li>
-                <li><Link href="/services/full-detailing" className="text-foreground/60 hover:text-foreground transition-colors">{t("Full Detailing")}</Link></li>
-                <li><Link href="/services/wash" className="text-foreground/60 hover:text-foreground transition-colors">{t("Wash")}</Link></li>
-                <li><Link href="/services/glass-repair" className="text-foreground/60 hover:text-foreground transition-colors">{t("Glass & Windshield Repair")}</Link></li>
-                <li><Link href="/services/interior-restoration" className="text-foreground/60 hover:text-foreground transition-colors">{t("Interior & Leather Restoration")}</Link></li>
-                <li><Link href="/services/wheel-repair" className="text-foreground/60 hover:text-foreground transition-colors">{t("Wheel & Rim Repair")}</Link></li>
-                <li><Link href="/services/auto-maintenance" className="text-foreground/60 hover:text-foreground transition-colors">{t("Auto Maintenance")}</Link></li>
+                <li><Link href="/services/paint-correction" className="text-foreground/70 hover:text-foreground transition-colors">{t("Paint Correction & Polishing")}</Link></li>
+                <li><Link href="/services/body-shop" className="text-foreground/70 hover:text-foreground transition-colors">{t("Body Shop & Collision Repair")}</Link></li>
+                <li><Link href="/services/full-detailing" className="text-foreground/70 hover:text-foreground transition-colors">{t("Full Detailing")}</Link></li>
+                <li><Link href="/services/wash" className="text-foreground/70 hover:text-foreground transition-colors">{t("Wash")}</Link></li>
+                <li><Link href="/services/glass-repair" className="text-foreground/70 hover:text-foreground transition-colors">{t("Glass & Windshield Repair")}</Link></li>
+                <li><Link href="/services/interior-restoration" className="text-foreground/70 hover:text-foreground transition-colors">{t("Interior & Leather Restoration")}</Link></li>
+                <li><Link href="/services/wheel-repair" className="text-foreground/70 hover:text-foreground transition-colors">{t("Wheel & Rim Repair")}</Link></li>
+                <li><Link href="/services/auto-maintenance" className="text-foreground/70 hover:text-foreground transition-colors">{t("Auto Maintenance")}</Link></li>
               </ul>
             </div>
           </div>
         </div>
 
+        <nav aria-label="Site" className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-foreground/70">
+          {[
+            ["All services", "/services"],
+            ["Studios", "/locations"],
+            ["Gallery", "/gallery"],
+            ["Reviews", "/reviews"],
+            ["Guides", "/blog"],
+            ["About", "/about"],
+            ["Contact", "/contact"],
+          ].map(([label, href]) => (
+            <Link key={href} href={href} className="hover:text-foreground transition-colors">{label}</Link>
+          ))}
+          <a href="/packages/" className="hover:text-foreground transition-colors">Packages and prices</a>
+          <Link href="/ar" hrefLang="ar" lang="ar" className="hover:text-foreground transition-colors">العربية</Link>
+        </nav>
+
         <div className="border-t border-border pt-8 pb-24 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-foreground/40">
+          <p className="text-xs text-foreground/70">
             © 2026 AutoGlow. A{" "}
             <a
               href="https://kamdhenucars.ae"
@@ -247,7 +265,7 @@ export function Footer() {
             </a>{" "}
             company.
           </p>
-          <p className="text-xs text-foreground/40">
+          <p className="text-xs text-foreground/70">
             Designed & Developed by{" "}
             <a
               href="https://rishishah.in"
@@ -258,7 +276,7 @@ export function Footer() {
               Rishi Shah
             </a>
           </p>
-          <div className="flex items-center gap-6 text-xs text-foreground/40">
+          <div className="flex items-center gap-6 text-xs text-foreground/70">
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-settings"))}
               className="hover:text-foreground transition-colors text-left"
@@ -266,8 +284,8 @@ export function Footer() {
               Manage Cookies
             </button>
             <Link href="/blog" className="hover:text-foreground transition-colors font-medium text-accent">Editorial Blog</Link>
-            <Link href="/privacy" className="hover:text-foreground transition-colors">{t("footer.privacy")}</Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">{t("footer.terms")}</Link>
+            <Link href={language === "ar" ? "/ar/privacy" : "/privacy"} className="hover:text-foreground transition-colors">{t("footer.privacy")}</Link>
+            <Link href={language === "ar" ? "/ar/terms" : "/terms"} className="hover:text-foreground transition-colors">{t("footer.terms")}</Link>
           </div>
         </div>
       </div>

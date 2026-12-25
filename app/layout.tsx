@@ -7,12 +7,16 @@ import { Footer } from '@/components/layout/footer';
 import { WhatsAppButton } from '@/components/layout/whatsapp-button';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/components/language-provider';
-import { getTranslations } from '@/lib/cms';
+import { getLocations, getTranslations } from '@/lib/cms';
+import { SEO_COPY } from '@/lib/seo-copy';
+import { siteSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/json-ld';
+import { MotionProvider } from '@/components/motion-provider';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { PageTransition } from '@/components/page-transition';
 import { TopProgressBar } from '@/components/top-progress-bar';
 import { GrainTexture } from '@/components/ui/grain-texture';
-import { EntryLoader } from '@/components/ui/entry-loader';
+import { RevealObserver } from '@/components/reveal-observer';
 import { SoundEffects } from '@/components/sound-effects';
 import { CookieBanner } from '@/components/cookie-banner';
 import { AnalyticsEvents } from '@/components/analytics-events';
@@ -31,15 +35,13 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://autoglow.ae'),
-  title: {
-    default: 'AutoGlow | Premium Paint Protection Film, Ceramic Coating & Detailing UAE',
-    template: '%s | AutoGlow Car Care Dubai & Abu Dhabi',
-  },
-  description: 'Precision auto detailing, XPEL Paint Protection Film (PPF), Permagard ceramic coatings, GlanzPro nanocoatings, vinyl wrapping, and window tinting in Dubai & Abu Dhabi.',
+  metadataBase: new URL('https://autoglow.ae'),
+  title: SEO_COPY['/'].title,
+  description: SEO_COPY['/'].description,
   keywords: [
     'AutoGlow',
     'Paint Protection Film Dubai',
@@ -68,73 +70,16 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_AE',
-    url: 'https://autoglow.ae',
-    siteName: 'AutoGlow Car Care',
-    title: 'AutoGlow | Premium Paint Protection Film & Detailing UAE',
-    description: 'Precision auto detailing, XPEL PPF, Permagard ceramic coatings, and GlanzPro surface protection in Dubai & Abu Dhabi.',
-    images: [
-      {
-        url: '/images/autoglow-logo.png',
-        width: 1670,
-        height: 532,
-        alt: 'AutoGlow Premium Surface Protection UAE',
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AutoGlow | Premium Paint Protection & Detailing UAE',
-    description: 'XPEL PPF, Permagard Ceramic Coatings, GlanzPro Nanotechnology & Luxury Detailing in Dubai & Abu Dhabi.',
-    images: ['/images/autoglow-logo.png'],
-  }
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  'name': 'AutoGlow Car Care Expert',
-  'image': 'https://autoglow.ae/images/autoglow-logo.png',
-  'url': 'https://autoglow.ae',
-  'email': 'info@autoglow.ae',
-  'telephone': '+971506321408',
-  'priceRange': '$$$',
-  'address': {
-    '@type': 'PostalAddress',
-    'streetAddress': 'Gate No.3 - Plot No. 1014 22nd St, Al Qouz Industrial Second',
-    'addressLocality': 'Dubai',
-    'addressRegion': 'Dubai',
-    'addressCountry': 'AE'
-  },
-  'geo': {
-    '@type': 'GeoCoordinates',
-    'latitude': 25.1275,
-    'longitude': 55.2281
-  },
-  'openingHoursSpecification': {
-    '@type': 'OpeningHoursSpecification',
-    'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    'opens': '08:00',
-    'closes': '20:00'
-  },
-  'sameAs': [
-    'https://www.instagram.com/autoglowcarcare/',
-    'https://www.instagram.com/glanzpro.film/'
-  ]
 };
 
 export default async function RootLayout({children}: {children: React.ReactNode}) {
-  const translations = await getTranslations();
+  const [translations, studios] = await Promise.all([getTranslations(), getLocations()]);
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-5M4ZMJNZJR"></script>
+        {/* Google Analytics, Meta Pixel and Clarity. Calls are queued from the first moment, and each tool sends
+            its queue once loaded: Analytics right after the page, the other two on the first touch, scroll or key,
+            or 3 seconds after the page has loaded, so none of them slows the page down. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -150,40 +95,42 @@ export default async function RootLayout({children}: {children: React.ReactNode}
               } catch (e) {}
               if (['autoglow.ae', 'www.autoglow.ae'].indexOf(location.hostname) < 0) agCfg.traffic_type = 'internal';
               gtag('config', 'G-5M4ZMJNZJR', agCfg);
+              window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments)};
               if (!agCfg.traffic_type) {
-                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
                 fbq('init', '1376715417782723');
                 fbq('track', 'PageView');
               }
+              (function(){
+                var add = function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s)};
+                var ev = ['pointerdown','touchstart','keydown','scroll','mousemove'], done = false;
+                var rest = function(){
+                  if (done) return; done = true;
+                  ev.forEach(function(e){removeEventListener(e, rest, true)});
+                  if (!agCfg.traffic_type) add('https://connect.facebook.net/en_US/fbevents.js');
+                  add('https://www.clarity.ms/tag/y03ngen2k4');
+                };
+                ev.forEach(function(e){addEventListener(e, rest, {capture:true, passive:true})});
+                var after = function(){
+                  setTimeout(function(){add('https://www.googletagmanager.com/gtag/js?id=G-5M4ZMJNZJR')}, 200);
+                  setTimeout(rest, 3000);
+                };
+                if (document.readyState === 'complete') after(); else addEventListener('load', after);
+              })();
             `,
           }}
         />
-        {/* Microsoft Clarity */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "y03ngen2k4");
-            `,
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteSchema(studios)} />
       </head>
       <body className="font-sans antialiased bg-background text-foreground transition-colors duration-200" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider overrides={translations}>
             <SoundEffects />
             <PatchInsertionEffect />
-            <EntryLoader />
+            <RevealObserver />
             <GrainTexture />
             <TopProgressBar />
+            <MotionProvider>
             <SmoothScroll>
               <Header />
               <PageTransition>
@@ -196,6 +143,7 @@ export default async function RootLayout({children}: {children: React.ReactNode}
               <CookieBanner />
               <AnalyticsEvents />
             </SmoothScroll>
+            </MotionProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

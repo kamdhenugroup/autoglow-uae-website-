@@ -13,6 +13,7 @@ import { Redirects } from './collections/Redirects'
 import { Services } from './collections/Services'
 import { Users } from './collections/Users'
 import { richTextEditor } from './fields/richText'
+import { contactPage, galleryPage, homePage, servicesPage } from './globals/pages'
 import { translations } from './globals/translations'
 import { migrations } from './migrations'
 
@@ -48,7 +49,7 @@ export default buildConfig({
       }
     : {}),
   collections: [Pages, Services, Posts, Locations, Redirects, Media, Users],
-  globals: [translations],
+  globals: [homePage, servicesPage, galleryPage, contactPage, translations],
   editor: richTextEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   // The admin and the site run on different hosts; only these may call the API with cookies.

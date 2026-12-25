@@ -1,35 +1,19 @@
-"use client";
+import type { HTMLAttributes, ReactNode } from "react";
 
-import { motion, HTMLMotionProps } from "motion/react";
-
-interface ScrollRevealProps extends HTMLMotionProps<"div"> {
+interface ScrollRevealProps extends HTMLAttributes<HTMLElement> {
   as?: "div" | "section";
   delay?: number;
+  children?: ReactNode;
 }
 
-export function ScrollReveal({ 
-  children, 
-  className = "",
-  delay = 0,
-  as = "div",
-  ...props
-}: ScrollRevealProps) {
-  const Component = as === "section" ? motion.section : motion.div;
-  
+/**
+ * A block that eases in when scrolled to. It is in the page and readable from the first paint;
+ * RevealObserver only hides blocks that start below the screen, just before they are reached.
+ */
+export function ScrollReveal({ children, className = "", delay = 0, as: Tag = "div", style, ...props }: ScrollRevealProps) {
   return (
-    <Component
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ 
-        duration: 0.6, 
-        ease: [0.22, 1, 0.36, 1],
-        delay 
-      }}
-      className={className}
-      {...(props as any)}
-    >
+    <Tag data-reveal="" className={className} style={delay ? { ...style, transitionDelay: `${delay}s` } : style} {...props}>
       {children}
-    </Component>
+    </Tag>
   );
 }

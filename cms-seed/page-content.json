@@ -1,0 +1,863 @@
+{
+ "home": {
+  "wording": [
+   {
+    "key": "marquee",
+    "label": "Moving strip",
+    "en": "PRECISION ENGINEERED / UAE'S TRUSTED SURFACE SPECIALISTS / UNCOMPROMISING QUALITY /",
+    "ar": "هندسة دقيقة / متخصصو حماية الأسطح الموثوقون في الإمارات / جودة لا تهاون فيها /"
+   },
+   {
+    "key": "brands.tag",
+    "label": "Car brands: small label",
+    "en": "Excellence Approved",
+    "ar": "ثقة مالكي السيارات الفاخرة"
+   },
+   {
+    "key": "brands.title",
+    "label": "Car brands: heading",
+    "en": "Trusted By Owners Of",
+    "ar": "يعتمده مالكو أشهر العلامات العالمية"
+   },
+   {
+    "key": "brands.desc",
+    "label": "Car brands: text",
+    "en": "Providing bespoke PPF, ceramic coating, and precision detailing for over 1,200+ exotic supercars and luxury vehicles across the UAE.",
+    "ar": "حماية وصيانة واحترافية فائقة لأرقى السيارات الفارهة والسوبركار في دبي وأبوظبي."
+   },
+   {
+    "key": "partners.tag",
+    "label": "Partners: small label",
+    "en": "Certified Accreditation",
+    "ar": "اعتمادات الجودة العالمية"
+   },
+   {
+    "key": "partners.title",
+    "label": "Partners: heading",
+    "en": "Official Partners & Certified Brand",
+    "ar": "الشركاء المعتمدون والعلامة التجارية"
+   },
+   {
+    "key": "partners.desc",
+    "label": "Partners: text",
+    "en": "We partner with world-leading surface technology giants and engineer our proprietary nanocoatings to deliver uncompromised quality, authentic warranties, and showroom perfection.",
+    "ar": "نضمن لعملائنا أعلى مستويات الحماية والضمان بفضل شراكاتنا مع رواد التكنولوجيا العالميين وعلامتنا التجارية الخاصة."
+   },
+   {
+    "key": "xpel.badge",
+    "label": "XPEL card: badge",
+    "en": "Authorized Installer",
+    "ar": "شريك معتمد"
+   },
+   {
+    "key": "xpel.desc",
+    "label": "XPEL card: text",
+    "en": "World-class self-healing PPF and DAP precision computer-cut films providing invisible 10-year UV and rock-chip defense.",
+    "ar": "أفلام حماية الطلاء ذاتية الشفاء وحماية النوافذ الت الت الت مع ضمان مصنعي الموثوق."
+   },
+   {
+    "key": "xpel.link",
+    "label": "XPEL card: link",
+    "en": "Explore XPEL PPF",
+    "ar": "استكشف خدمات XPEL"
+   },
+   {
+    "key": "permagard.badge",
+    "label": "Permagard card: badge",
+    "en": "Recognized Applicator",
+    "ar": "شريك معتمد"
+   },
+   {
+    "key": "permagard.desc",
+    "label": "Permagard card: text",
+    "en": "Aviation-certified reactive polymer and ceramic technology protecting commercial aircraft, superyachts, and luxury supercars.",
+    "ar": "تقنية الطلاء المتبادلة والطلاء السيراميكي المعتمد طيرانياً لحماية القوارب والسيارات الفاخرة."
+   },
+   {
+    "key": "permagard.link",
+    "label": "Permagard card: link",
+    "en": "Explore Permagard Coating",
+    "ar": "استكشف خدمات Permagard"
+   },
+   {
+    "key": "glanzpro.badge",
+    "label": "GlanzPro card: badge",
+    "en": "In-House Brand",
+    "ar": "علامتنا التجارية"
+   },
+   {
+    "key": "glanzpro.desc",
+    "label": "GlanzPro card: text",
+    "en": "Next-gen SiO2 & graphene nanocoatings engineered specifically for Automotive, Commercial, Residential, and Marine protection.",
+    "ar": "تقنية نانو سيراميك متطورة وSiO2 وجرافين صممت خصيصاً للسيارات والمباني التجارية والسكنية واليخوت."
+   },
+   {
+    "key": "glanzpro.link",
+    "label": "GlanzPro card: link",
+    "en": "Discover GlanzPro Range",
+    "ar": "اكتشف GlanzPro"
+   },
+   {
+    "key": "ai.title",
+    "label": "Ask AI: heading",
+    "en": "Ask AI About AutoGlow",
+    "ar": "اسأل الذكاء الاصطناعي عن أوتوجلو"
+   },
+   {
+    "key": "ai.desc",
+    "label": "Ask AI: text",
+    "en": "Research our XPEL accreditation, GlanzPro nanocoatings, and studio facilities independently across leading artificial intelligence platforms.",
+    "ar": "استكشف اعتمادنا من XPEL، وطلاء جلانزبرو، ومرافق استوديوهاتنا عبر أشهر منصات الذكاء الاصطناعي بكل استقلالية."
+   },
+   {
+    "key": "cta.title",
+    "label": "Closing banner: heading",
+    "en": "Ready to secure your investment?",
+    "ar": "هل أنت مستعد لتأمين استثمارك وحماية سيارتك؟"
+   },
+   {
+    "key": "cta.desc",
+    "label": "Closing banner: text",
+    "en": "Book a consultation with our experts in Dubai or Abu Dhabi.",
+    "ar": "احجز استشارة مجانية الآن مع خبرائنا في دبي أو أبوظبي."
+   },
+   {
+    "key": "cta.button",
+    "label": "Closing banner: button",
+    "en": "Schedule Now",
+    "ar": "احجز موعداً الآن"
+   },
+   {
+    "key": "xpel.title",
+    "label": "XPEL card: heading",
+    "en": "XPEL Paint Protection",
+    "ar": "XPEL Paint Protection"
+   },
+   {
+    "key": "permagard.title",
+    "label": "Permagard card: heading",
+    "en": "Permagard Ceramic & Aviation",
+    "ar": "Permagard Ceramic & Aviation"
+   },
+   {
+    "key": "glanzpro.title",
+    "label": "GlanzPro card: heading",
+    "en": "GlanzPro Surface Systems",
+    "ar": "GlanzPro Surface Systems"
+   },
+   {
+    "key": "trust.number",
+    "label": "Experience: number",
+    "en": "15+",
+    "ar": "15+"
+   }
+  ],
+  "services": [
+   {
+    "title": "Paint Protection Film",
+    "titleAr": "فيلم حماية الطلاء (PPF)",
+    "description": "Invisible, self-healing shield against rock chips and scratches.",
+    "descriptionAr": "درع غير مرئي ذاتي المعالجة ضد حصى الطريق والخدوش.",
+    "href": "/services/paint-protection-film"
+   },
+   {
+    "title": "Ceramic & Graphene Coating",
+    "titleAr": "طلاء السيراميك والغرافين",
+    "description": "Hydrophobic layer for extreme gloss and chemical resistance.",
+    "descriptionAr": "طبقة مقاومة للماء للمعان فائق ومقاومة للمواد الكيميائية.",
+    "href": "/services/ceramic-coating"
+   },
+   {
+    "title": "Paint Correction & Polishing",
+    "titleAr": "تصحيح الطلاء والتلميع",
+    "description": "Precision machine polishing to remove swirls and imperfections.",
+    "descriptionAr": "تلميع آلي دقيق لإزالة الدوائر والعيوب من الطلاء.",
+    "href": "/services/paint-correction"
+   },
+   {
+    "title": "Window Tinting",
+    "titleAr": "تظليل النوافذ",
+    "description": "Premium IR-rejection films for maximum heat reduction.",
+    "descriptionAr": "أفلام ممتازة لرفض الأشعة تحت الحمراء لتقليل الحرارة لأقصى حد.",
+    "href": "/services/window-tinting"
+   },
+   {
+    "title": "Vinyl Wrapping & Customization",
+    "titleAr": "تغليف الفينيل والتخصيص",
+    "description": "Complete aesthetic transformation with premium cast vinyl.",
+    "descriptionAr": "تحول جمالي كامل مع الفينيل المصبوب المتميز لسيارتك.",
+    "href": "/services/vinyl-wrapping"
+   },
+   {
+    "title": "Full Detailing",
+    "titleAr": "تلميع وتفصيل كامل",
+    "description": "Deep extraction, sanitization, and material protection.",
+    "descriptionAr": "تنظيف عميق، تعقيم، وحماية فائقة للمواد الداخلية.",
+    "href": "/services/full-detailing"
+   },
+   {
+    "title": "Glass & Windshield Repair",
+    "titleAr": "إصلاح الزجاج والزجاج الأمامي",
+    "description": "Hydrophobic coatings and impact-resistant windshield films.",
+    "descriptionAr": "طلاءات مقاومة للماء وأفلام زجاج أمامي مقاومة للصدمات.",
+    "href": "/services/glass-repair"
+   },
+   {
+    "title": "Commercial & Residential Surface Protection",
+    "titleAr": "حماية أسطح تجارية وسكنية",
+    "description": "Architectural films and surface protection for properties.",
+    "descriptionAr": "أفلام هندسية وحماية الأسطح للعقارات والمباني.",
+    "href": "/services/commercial-residential"
+   }
+  ],
+  "brands": [
+   {
+    "name": "Porsche",
+    "icon": "simple-icons:porsche",
+    "badge": "GT3 / Turbo S / Taycan"
+   },
+   {
+    "name": "Ferrari",
+    "icon": "simple-icons:ferrari",
+    "badge": "SF90 / F8 / 812"
+   },
+   {
+    "name": "Lamborghini",
+    "icon": "simple-icons:lamborghini",
+    "badge": "Revuelto / Urus / Huracán"
+   },
+   {
+    "name": "Rolls-Royce",
+    "icon": "simple-icons:rollsroyce",
+    "badge": "Cullinan / Phantom / Ghost"
+   },
+   {
+    "name": "Bentley",
+    "icon": "simple-icons:bentley",
+    "badge": "Continental GT / Bentayga"
+   },
+   {
+    "name": "McLaren",
+    "icon": "simple-icons:mclaren",
+    "badge": "720S / 750S / Artura"
+   },
+   {
+    "name": "Aston Martin",
+    "icon": "simple-icons:astonmartin",
+    "badge": "DBS / DB12 / Vantage"
+   },
+   {
+    "name": "Mercedes-AMG",
+    "icon": "simple-icons:mercedes",
+    "badge": "G63 AMG / GT Black Series"
+   },
+   {
+    "name": "BMW M",
+    "icon": "simple-icons:bmw",
+    "badge": "M3 / M5 / XM"
+   },
+   {
+    "name": "Bugatti",
+    "icon": "simple-icons:bugatti",
+    "badge": "Chiron / Tourbillon"
+   },
+   {
+    "name": "Audi Sport",
+    "icon": "simple-icons:audi",
+    "badge": "RS6 / RSQ8 / R8"
+   },
+   {
+    "name": "Range Rover",
+    "icon": "simple-icons:landrover",
+    "badge": "SV / Autobiography"
+   }
+  ],
+  "testimonials": [
+   {
+    "quote": "The attention to detail is unparalleled. My GT3 looks better than the day it left the showroom, and the PPF installation is entirely invisible.",
+    "quoteAr": "الاهتمام بالتفاصيل لا يصدق ولا يضاهى. سيارتي الـ GT3 تبدو أفضل بكثير من يوم خروجها من صالة العرض، وتركيب فيلم الحماية (PPF) غير مرئي تماماً.",
+    "name": "Ahmed Al M.",
+    "nameAr": "أحمد الم.",
+    "vehicle": "Porsche 911 GT3 Owner",
+    "vehicleAr": "مالك بورشه 911 GT3"
+   },
+   {
+    "quote": "I brought in my new G-Wagon for ceramic coating and interior protection. The hydrophobic effect is insane, and the service was professional from day one.",
+    "quoteAr": "أحضرت سيارتي الجديدة الجي كلاس لطلاء السيراميك وحماية المقصورة الداخلية. تأثير طرد الماء جنوني والخدمة كانت غاية في الاحترافية من اليوم الأول.",
+    "name": "Sarah K.",
+    "nameAr": "سارة ك.",
+    "vehicle": "Mercedes-AMG G 63 Owner",
+    "vehicleAr": "مالك مرسيدس G 63 AMG"
+   },
+   {
+    "quote": "After off-roading, my paint was covered in desert pinstripes. Their paint correction restored it perfectly, and the new PPF gives me peace of mind.",
+    "quoteAr": "بعد القيادة في الطرق الوعرة والصحراء، كان طلاء سيارتي مليئاً بالخدوش السطحية. أعاد تصحيح الطلاء مظهرها اللامع بشكل مثالي، وتركيب فيلم الحماية الجديد يمنحني راحة بال كاملة.",
+    "name": "Omar T.",
+    "nameAr": "عمر ت.",
+    "vehicle": "Nissan Patrol Nismo Owner",
+    "vehicleAr": "مالك نيسان باترول نيسمو"
+   }
+  ],
+  "heroVideo": "https://qrzyehvzqaymtvxa.public.blob.vercel-storage.com/AutoGlow%20Hero%20Section.webm",
+  "trustImageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785226114/Landing_page_image_iu6n8q.jpg"
+ },
+ "gallery": {
+  "wording": [
+   {
+    "key": "tag",
+    "label": "Small label",
+    "en": "AutoGlow Visual Portfolio"
+   },
+   {
+    "key": "title",
+    "label": "Page title",
+    "en": "Vehicle Gallery & Build Highlights"
+   },
+   {
+    "key": "intro",
+    "label": "Intro",
+    "en": "Browse our high-resolution transformations and video shorts featuring XPEL PPF wraps, Ceramic Coatings, and luxury restorations in Dubai."
+   },
+   {
+    "key": "banner.title",
+    "label": "Instagram banner: heading",
+    "en": "Looking for more daily build photos & stories?"
+   },
+   {
+    "key": "banner.desc",
+    "label": "Instagram banner: text",
+    "en": "We regularly post live workshop updates, close-ups of XPEL PPF edges, ceramic coating hydrophobic tests, and supercar rollouts on Instagram!"
+   },
+   {
+    "key": "banner.instagram",
+    "label": "Instagram banner: Instagram button",
+    "en": "Follow @autoglow.uae on Instagram"
+   },
+   {
+    "key": "banner.youtube",
+    "label": "Instagram banner: YouTube button",
+    "en": "AutoGlow YouTube Shorts"
+   },
+   {
+    "key": "filter.all",
+    "label": "Filter: all",
+    "en": "All Categories"
+   },
+   {
+    "key": "filter.ppf",
+    "label": "Filter: PPF",
+    "en": "XPEL PPF & Care"
+   },
+   {
+    "key": "filter.supercar",
+    "label": "Filter: supercars",
+    "en": "Supercars & Sports"
+   },
+   {
+    "key": "filter.suv",
+    "label": "Filter: SUVs",
+    "en": "SUVs & Heavy Duty"
+   }
+  ],
+  "items": [
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Ferrari 812 Superfast – High-Gloss XPEL PPF",
+    "tag": "Ferrari / XPEL PPF",
+    "category": "supercar",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143172/FERRARI.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Dual Ferrari Collection – XPEL Stealth & Matte Finish",
+    "tag": "Exotic Duo / Stealth",
+    "category": "supercar",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143172/DUEL%20FERRARI.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Silver Ferrari – Paint Protection & Ceramic Coating",
+    "tag": "Ferrari / Ceramic",
+    "category": "supercar",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143171/SILVER%20FERRARI.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Grey Satin Metallic – Full Body XPEL Protection",
+    "tag": "Satin Grey / PPF",
+    "category": "supercar",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143172/GREY.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Audi RS Performance – Paint Restoration & Glass Coating",
+    "tag": "Audi RS / Restoration",
+    "category": "supercar",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143171/AUDI.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Nissan Patrol SUV – Ultimate Desert & Paint Care",
+    "tag": "Nissan Patrol / PPF",
+    "category": "suv",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143171/NISSAN.jpg"
+   },
+   {
+    "kind": "photo",
+    "videoId": null,
+    "title": "Heavy Duty Off-Road Truck – Rugged Shield Wrap",
+    "tag": "Truck Protection",
+    "category": "suv",
+    "imageUrl": "https://res.cloudinary.com/dnf24p24f/image/upload/v1785143172/TRUCK1.jpg"
+   },
+   {
+    "kind": "youtube",
+    "videoId": "yXBPetb-138",
+    "title": "Autoglow End of Year Sale (XPEL Matte PPF)",
+    "tag": "XPEL Matte PPF",
+    "category": "ppf",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "zrd_zIodUt4",
+    "title": "Ferrari 812 Superfast with XPEL Stealth PPF",
+    "tag": "Ferrari 812 / XPEL Stealth",
+    "category": "supercar",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "1hjlqbaKaL4",
+    "title": "JETOUR T2 (Rugged Performance & Modern Luxury)",
+    "tag": "JETOUR T2 / Luxury",
+    "category": "suv",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "c-mipmTGunw",
+    "title": "Jetour at AutoGlow UAE (Premium Car Care & XPEL PPF)",
+    "tag": "AutoGlow UAE / XPEL",
+    "category": "ppf",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "RiXMkE3jF-A",
+    "title": "Nissan Patrol Protected with Premium XPEL PPF",
+    "tag": "Nissan Patrol / PPF",
+    "category": "suv",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "xW-jwk85MdM",
+    "title": "This SUV Just Got Next-Level Protection",
+    "tag": "SUV Protection",
+    "category": "suv",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "L8FhNv_n14Q",
+    "title": "Ready to Conquer Every Trail (Jeep Wrangler Rubicon)",
+    "tag": "Jeep Rubicon",
+    "category": "suv",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "NPX2ojytBeE",
+    "title": "Turn Heads in Baby Blue (BMW M3)",
+    "tag": "BMW M3",
+    "category": "supercar",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "MqfHZsMIpNI",
+    "title": "Tough Never Looked This Smooth (Dodge Ram)",
+    "tag": "Dodge Ram",
+    "category": "suv",
+    "imageUrl": null
+   },
+   {
+    "kind": "youtube",
+    "videoId": "FyVAi-KUTGY",
+    "title": "Ultimate Protection, Flawless Shine (Nissan Patrol)",
+    "tag": "Nissan Patrol / Shine",
+    "category": "ppf",
+    "imageUrl": null
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DctGAwBAUok",
+    "title": "Stealth Satin Matte PPF for a Land Rover Defender",
+    "tag": "Defender / Stealth PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DctGAwBAUok.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "Db-50-JRFmp",
+    "title": "Land Rover Defender Paint Protection",
+    "tag": "Defender / Paint Protection",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/Db-50-JRFmp.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DbyIuH8xf5M",
+    "title": "Porsche Boxster XPEL Paint Protection Film",
+    "tag": "Porsche Boxster / XPEL PPF",
+    "category": "supercar",
+    "imageUrl": "/images/instagram-reels/DbyIuH8xf5M.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "Dbf0b5cgEnS",
+    "title": "ROX Adamas Black Edition with PPF",
+    "tag": "ROX Adamas / PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/Dbf0b5cgEnS.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "Dap_Eq8upbr",
+    "title": "Jetour G700 Satin Matte PPF",
+    "tag": "Jetour G700 / Satin Matte PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/Dap_Eq8upbr.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DanMdmZxtli",
+    "title": "XPEL PPF Protection for a New Jetour G700",
+    "tag": "Jetour G700 / XPEL PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DanMdmZxtli.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DZ-AP87goj1",
+    "title": "Nissan Patrol XPEL Stealth Satin PPF",
+    "tag": "Nissan Patrol / Stealth PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DZ-AP87goj1.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DY9yTXsBNXm",
+    "title": "Nissan Matte PPF Transformation",
+    "tag": "Nissan / Matte PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DY9yTXsBNXm.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DYj4DA4OaX3",
+    "title": "Nissan Patrol Premium PPF Protection",
+    "tag": "Nissan Patrol / PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DYj4DA4OaX3.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DVlhFVBFdb9",
+    "title": "XPEL Ultimate Fusion PPF",
+    "tag": "XPEL Ultimate Fusion / PPF",
+    "category": "ppf",
+    "imageUrl": "/images/instagram-reels/DVlhFVBFdb9.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DRTzIu9EiND",
+    "title": "GMC Canyon XPEL Paint Protection Film",
+    "tag": "GMC Canyon / XPEL PPF",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DRTzIu9EiND.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DOGxS4cErzz",
+    "title": "GMC Denali Satin, Stealth or Gloss Finish",
+    "tag": "GMC Denali / Finish Options",
+    "category": "suv",
+    "imageUrl": "/images/instagram-reels/DOGxS4cErzz.jpg"
+   },
+   {
+    "kind": "instagram",
+    "videoId": "DDze7wKvBGy",
+    "title": "Corvette Stingray Premium Car Wrap",
+    "tag": "Corvette Stingray / Premium Wrap",
+    "category": "supercar",
+    "imageUrl": "/images/instagram-reels/DDze7wKvBGy.jpg"
+   }
+  ]
+ },
+ "contact": {
+  "wording": [
+   {
+    "key": "tag",
+    "label": "Small label",
+    "en": "Contact & Booking"
+   },
+   {
+    "key": "title",
+    "label": "Page title",
+    "en": "Secure Your Slot."
+   },
+   {
+    "key": "intro",
+    "label": "Intro",
+    "en": "Whether you need comprehensive protection for a new delivery or meticulous restoration for a classic, our specialists are ready."
+   },
+   {
+    "key": "form.tag",
+    "label": "Form: small label",
+    "en": "AutoGlow Executive Desk"
+   },
+   {
+    "key": "form.title",
+    "label": "Form: heading",
+    "en": "Book Detailing & Protection"
+   },
+   {
+    "key": "done.tag",
+    "label": "After sending: small label",
+    "en": "Inquiry Received"
+   },
+   {
+    "key": "done.title",
+    "label": "After sending: heading",
+    "en": "Consultation Request Sent"
+   },
+   {
+    "key": "done.desc",
+    "label": "After sending: text",
+    "en": "Thank you! Your request has been received. Our detailing specialist will contact you shortly via phone or WhatsApp to confirm your booking."
+   },
+   {
+    "key": "done.again",
+    "label": "After sending: button",
+    "en": "Submit Another Inquiry"
+   },
+   {
+    "key": "studios.title",
+    "label": "Studios: heading",
+    "en": "Our Studios"
+   },
+   {
+    "key": "general.title",
+    "label": "General enquiries: heading",
+    "en": "General Inquiries"
+   },
+   {
+    "key": "general.hours",
+    "label": "Opening hours",
+    "en": "Mon - Sat: 9:00 AM - 7:00 PM (Sunday Closed)"
+   },
+   {
+    "key": "map.tag",
+    "label": "Map section: small label",
+    "en": "Visit Our Studios"
+   },
+   {
+    "key": "map.title",
+    "label": "Map section: heading",
+    "en": "Studio Map & Directions"
+   },
+   {
+    "key": "map.desc",
+    "label": "Map section: text",
+    "en": "See each studio address first, then load its interactive map or open directions in Google Maps."
+   },
+   {
+    "key": "form.button",
+    "label": "Form: button",
+    "en": "Request AutoGlow Consultation"
+   },
+   {
+    "key": "general.email",
+    "label": "Email address",
+    "en": "info@autoglow.ae"
+   },
+   {
+    "key": "dubai.name",
+    "label": "Dubai: name",
+    "en": "AUTOGLOW UAE — Dubai HQ"
+   },
+   {
+    "key": "dubai.line1",
+    "label": "Dubai: address line 1",
+    "en": "Gate No.3 - Plot No. 1014 22nd St"
+   },
+   {
+    "key": "dubai.line2",
+    "label": "Dubai: address line 2",
+    "en": "Al Qouz Ind.second - Al Quoz, Dubai, UAE"
+   },
+   {
+    "key": "dubai.phone",
+    "label": "Dubai: phone",
+    "en": "+971 50 467 0081"
+   },
+   {
+    "key": "dubai.short",
+    "label": "Dubai: address on the map card",
+    "en": "Gate No.3, Plot 1014 22nd St, Al Quoz Ind. 2, Dubai"
+   },
+   {
+    "key": "dubai.mapaddress",
+    "label": "Dubai: address inside the map box",
+    "en": "Gate No. 3, Plot 1014, 22nd Street, Al Quoz Industrial 2, Dubai"
+   },
+   {
+    "key": "dubai.mapurl",
+    "label": "Dubai: Google Maps link",
+    "en": "https://maps.app.goo.gl/jysz6nVVBeTLsmz56"
+   },
+   {
+    "key": "abudhabi.name",
+    "label": "Abu Dhabi: name",
+    "en": "AUTOGLOW — Abu Dhabi"
+   },
+   {
+    "key": "abudhabi.line1",
+    "label": "Abu Dhabi: address line 1",
+    "en": "Al Hail Business Centre, Motors - Block-1 Unit-4"
+   },
+   {
+    "key": "abudhabi.line2",
+    "label": "Abu Dhabi: address line 2",
+    "en": "Musaffah - M4, Abu Dhabi, UAE"
+   },
+   {
+    "key": "abudhabi.phone",
+    "label": "Abu Dhabi: phone",
+    "en": "+971 50 632 1408"
+   },
+   {
+    "key": "abudhabi.short",
+    "label": "Abu Dhabi: address on the map card",
+    "en": "Al Hail Business Centre, Motors - Block 1 Unit 4, Musaffah M4"
+   },
+   {
+    "key": "abudhabi.mapaddress",
+    "label": "Abu Dhabi: address inside the map box",
+    "en": "Al Hail Business Centre, Motors, Block 1, Unit 4, Musaffah M4, Abu Dhabi"
+   },
+   {
+    "key": "abudhabi.mapurl",
+    "label": "Abu Dhabi: Google Maps link",
+    "en": "https://maps.app.goo.gl/MCGKfErJ2KsjaRbr5"
+   }
+  ],
+  "seo": {
+   "title": "Contact AutoGlow | Book a Consultation in Dubai or Abu Dhabi",
+   "description": "Get in touch with AutoGlow. Book a premium detailing, PPF, or window tinting consultation at our Dubai or Abu Dhabi branches."
+  }
+ },
+ "servicesPage": {
+  "wording": [
+   {
+    "key": "tag",
+    "label": "Small label",
+    "en": "Our Disciplines"
+   },
+   {
+    "key": "title",
+    "label": "Page title",
+    "en": "Engineered to Protect."
+   },
+   {
+    "key": "intro",
+    "label": "Intro",
+    "en": "We offer a comprehensive suite of surface protection, restyling, and restoration services for those who demand absolute perfection."
+   }
+  ],
+  "seo": {
+   "title": "Our Services | AutoGlow Paint Protection & Detailing",
+   "description": "Explore AutoGlow's complete suite of high-end surface protection, window tinting, paint correction, interior restoration, and mechanical maintenance services in the UAE."
+  },
+  "cards": [
+   {
+    "title": "Paint Protection Film",
+    "description": "Invisible, self-healing shield against rock chips and scratches.",
+    "href": "/services/paint-protection-film"
+   },
+   {
+    "title": "Ceramic & Graphene Coating",
+    "description": "Hydrophobic layer for extreme gloss and chemical resistance.",
+    "href": "/services/ceramic-coating"
+   },
+   {
+    "title": "Window Tinting",
+    "description": "Premium IR-rejection films for maximum heat reduction.",
+    "href": "/services/window-tinting"
+   },
+   {
+    "title": "Paint Correction & Polishing",
+    "description": "Precision machine polishing to remove swirls and imperfections.",
+    "href": "/services/paint-correction"
+   },
+   {
+    "title": "Vinyl Wrapping & Customization",
+    "description": "Complete aesthetic transformation with premium cast vinyl.",
+    "href": "/services/vinyl-wrapping"
+   },
+   {
+    "title": "Body Shop & Collision Repair",
+    "description": "Expert restoration and repair for collision damage.",
+    "href": "/services/body-shop"
+   },
+   {
+    "title": "Full Detailing",
+    "description": "Deep extraction, sanitization, and material protection.",
+    "href": "/services/full-detailing"
+   },
+   {
+    "title": "Wash",
+    "description": "Premium safe-wash methods to maintain your vehicle's finish.",
+    "href": "/services/wash"
+   },
+   {
+    "title": "Glass & Windshield Repair",
+    "description": "Hydrophobic coatings and impact-resistant windshield films.",
+    "href": "/services/glass-repair"
+   },
+   {
+    "title": "Interior & Leather Restoration",
+    "description": "Restoring and protecting premium interior materials.",
+    "href": "/services/interior-restoration"
+   },
+   {
+    "title": "Wheel & Rim Repair",
+    "description": "Curb rash repair and custom wheel finishes.",
+    "href": "/services/wheel-repair"
+   },
+   {
+    "title": "Peelable Paint",
+    "description": "Aesthetic color change with the protection of traditional PPF.",
+    "href": "/services/peelable-paint"
+   },
+   {
+    "title": "Auto Maintenance (Oil Change & Quick Service)",
+    "description": "Essential mechanical upkeep to keep your vehicle running perfectly.",
+    "href": "/services/auto-maintenance"
+   },
+   {
+    "title": "Commercial & Residential Surface Protection",
+    "description": "Architectural films and surface protection for properties.",
+    "href": "/services/commercial-residential"
+   }
+  ]
+ }
+}

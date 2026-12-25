@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Sun, Moon } from "lucide-react";
 import { playSound } from "@/lib/sounds";
 
@@ -31,7 +31,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
     >
       <div className="relative w-5 h-5 flex items-center justify-center text-foreground">
-        <motion.div
+        <m.div
           initial={false}
           animate={{
             scale: isDark ? 1 : 0,
@@ -42,8 +42,8 @@ export function ThemeToggle() {
           className="absolute"
         >
           <Moon className="w-5 h-5 text-foreground stroke-[1.5]" />
-        </motion.div>
-        <motion.div
+        </m.div>
+        <m.div
           initial={false}
           animate={{
             scale: isDark ? 0 : 1,
@@ -54,7 +54,7 @@ export function ThemeToggle() {
           className="absolute"
         >
           <Sun className="w-5 h-5 text-foreground stroke-[1.5]" />
-        </motion.div>
+        </m.div>
       </div>
     </button>
   );

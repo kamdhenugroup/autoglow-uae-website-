@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocations } from "@/lib/cms";
-import { Icon } from "@iconify/react";
+import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import { RelatedLinks } from "@/components/related-links";
+import { Icon } from "@/components/icon";
 import { GoogleReviews } from "@/components/google-reviews";
 
-export const metadata: Metadata = {
-  title: "Google Reviews for AutoGlow Dubai & Abu Dhabi",
-  description:
-    "Read customer feedback for AutoGlow's Dubai Al Quoz and Abu Dhabi Musaffah studios on Google Maps.",
-  alternates: {
-    canonical: "https://autoglow.ae/reviews",
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: "/reviews" });
 
 
 export const revalidate = 3600;
@@ -26,7 +23,9 @@ export default async function ReviewsPage() {
     detailsUrl: `/locations/${l.slug}`,
   }));
   return (
-    <main className="min-h-[70vh] px-4 py-20 text-foreground sm:px-6">
+    <>
+    <JsonLd data={breadcrumbSchema([{ name: "Reviews", path: "/reviews" }])} />
+    <div className="min-h-[70vh] px-4 py-20 text-foreground sm:px-6">
       <div className="mx-auto max-w-5xl">
         <nav className="mb-10 flex items-center gap-2 text-xs font-mono text-muted" aria-label="Breadcrumb">
           <Link href="/" className="transition-colors hover:text-foreground">Home</Link>
@@ -63,10 +62,20 @@ export default async function ReviewsPage() {
           ))}
         </div>
 
-        <p className="mt-7 text-xs leading-relaxed text-foreground/45">
+        <p className="mt-7 text-xs leading-relaxed text-foreground/70">
           Review content, ratings and author details are shown on Google Maps at the original source.
         </p>
       </div>
-    </main>
+    </div>
+    <RelatedLinks
+      heading="Reading reviews before you book"
+      intro="Look for reviews that name the service you want and a car like yours. A good review of a wash says little about a full-body PPF installation. Check how recent it is, and whether the owner mentions the finish after a few months. If something you read raises a question, ask the studio directly before you book. Read a few reviews from both studios, not only the newest one, because a pattern tells you more than a single opinion does. Recent photos posted by customers are worth a look too. If AutoGlow has already worked on your car, you can leave your own review from the Google Maps listing above."
+      links={[
+        { title: "See finished cars", href: "/gallery", text: "Photos and videos from both studios." },
+        { title: "Compare services", href: "/services", text: "All 14 services, with what each one covers." },
+        { title: "Questions to ask an installer", href: "/blog/how-to-choose-ppf-installer-dubai", text: "Nine checks before you hand over the keys." },
+      ]}
+    />
+    </>
   );
 }

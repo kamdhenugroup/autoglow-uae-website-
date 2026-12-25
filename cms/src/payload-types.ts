@@ -98,9 +98,17 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'home-page': HomePage;
+    'services-page': ServicesPage;
+    'gallery-page': GalleryPage;
+    'contact-page': ContactPage;
     translations: Translation;
   };
   globalsSelect: {
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
+    'gallery-page': GalleryPageSelect<false> | GalleryPageSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     translations: TranslationsSelect<false> | TranslationsSelect<true>;
   };
   locale: null;
@@ -1126,6 +1134,265 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * The large heading at the top, the experience section and the main button texts are under Settings → Menu, footer and home texts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: number;
+  /**
+   * Open a text to change its wording. Empty texts show the original wording. Do not add or remove rows.
+   */
+  wording?:
+    | {
+        key: string;
+        label?: string | null;
+        en?: string | null;
+        ar?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Full link to a .webm video.
+   */
+  heroVideo: string;
+  /**
+   * Upload a new photo to replace the current one.
+   */
+  trustImageUpload?: (number | null) | Media;
+  /**
+   * Used when no photo is uploaded above.
+   */
+  trustImageUrl?: string | null;
+  services?:
+    | {
+        title: string;
+        titleAr?: string | null;
+        description: string;
+        descriptionAr?: string | null;
+        /**
+         * e.g. /services/window-tinting
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  brands?:
+    | {
+        name: string;
+        badge?: string | null;
+        /**
+         * Logo name from icones.js.org, e.g. simple-icons:porsche
+         */
+        icon: string;
+        id?: string | null;
+      }[]
+    | null;
+  testimonials?:
+    | {
+        quote: string;
+        quoteAr?: string | null;
+        name: string;
+        nameAr?: string | null;
+        vehicle: string;
+        vehicleAr?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What Google shows, and the preview when the page is shared on WhatsApp or social media.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * About 140–160 characters.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630 works best.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Leave empty unless this page copies another one.
+     */
+    canonical?: string | null;
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The page that lists every service.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page".
+ */
+export interface ServicesPage {
+  id: number;
+  cards?:
+    | {
+        title: string;
+        description?: string | null;
+        /**
+         * e.g. /services/window-tinting
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Open a text to change its wording. Empty texts show the original wording. Do not add or remove rows.
+   */
+  wording?:
+    | {
+        key: string;
+        label?: string | null;
+        en?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What Google shows, and the preview when the page is shared on WhatsApp or social media.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * About 140–160 characters.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630 works best.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Leave empty unless this page copies another one.
+     */
+    canonical?: string | null;
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Photos, YouTube Shorts and Instagram Reels, in the order they appear.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-page".
+ */
+export interface GalleryPage {
+  id: number;
+  items?:
+    | {
+        kind: 'photo' | 'youtube' | 'instagram';
+        category: 'ppf' | 'supercar' | 'suv';
+        title: string;
+        /**
+         * e.g. Ferrari / XPEL PPF
+         */
+        tag?: string | null;
+        /**
+         * Paste the YouTube or Instagram link. Only the video code is kept.
+         */
+        videoId?: string | null;
+        /**
+         * The photo itself, or the cover picture of an Instagram Reel.
+         */
+        image?: (number | null) | Media;
+        /**
+         * Used when no picture is uploaded above.
+         */
+        imageUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Open a text to change its wording. Empty texts show the original wording. Do not add or remove rows.
+   */
+  wording?:
+    | {
+        key: string;
+        label?: string | null;
+        en?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What Google shows, and the preview when the page is shared on WhatsApp or social media.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * About 140–160 characters.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630 works best.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Leave empty unless this page copies another one.
+     */
+    canonical?: string | null;
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Studio pages have their own details under Studios: change a phone number or address in both places. The list of services in the form is fixed.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  /**
+   * Open a text to change its wording. Empty texts show the original wording. Do not add or remove rows.
+   */
+  wording?:
+    | {
+        key: string;
+        label?: string | null;
+        en?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What Google shows, and the preview when the page is shared on WhatsApp or social media.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * About 140–160 characters.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630 works best.
+     */
+    image?: (number | null) | Media;
+    /**
+     * Leave empty unless this page copies another one.
+     */
+    canonical?: string | null;
+    noindex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Short texts used in the menu, footer and home page, in English and Arabic.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1146,6 +1413,163 @@ export interface Translation {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  wording?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        en?: T;
+        ar?: T;
+        id?: T;
+      };
+  heroVideo?: T;
+  trustImageUpload?: T;
+  trustImageUrl?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        titleAr?: T;
+        description?: T;
+        descriptionAr?: T;
+        href?: T;
+        id?: T;
+      };
+  brands?:
+    | T
+    | {
+        name?: T;
+        badge?: T;
+        icon?: T;
+        id?: T;
+      };
+  testimonials?:
+    | T
+    | {
+        quote?: T;
+        quoteAr?: T;
+        name?: T;
+        nameAr?: T;
+        vehicle?: T;
+        vehicleAr?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        canonical?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page_select".
+ */
+export interface ServicesPageSelect<T extends boolean = true> {
+  cards?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        href?: T;
+        id?: T;
+      };
+  wording?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        en?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        canonical?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-page_select".
+ */
+export interface GalleryPageSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        kind?: T;
+        category?: T;
+        title?: T;
+        tag?: T;
+        videoId?: T;
+        image?: T;
+        imageUrl?: T;
+        id?: T;
+      };
+  wording?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        en?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        canonical?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  wording?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        en?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        canonical?: T;
+        noindex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

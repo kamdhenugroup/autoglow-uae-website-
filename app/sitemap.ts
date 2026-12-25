@@ -1,12 +1,14 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blogs';
 import { getServices } from '@/lib/cms';
+import { SITE_URL } from '@/lib/seo';
+import { ARABIC } from '@/lib/arabic';
 
 // Rebuild the sitemap at most five minutes after a request sees it as stale.
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://autoglow.ae';
+  const baseUrl = SITE_URL;
   const routes: string[] = [
     '',
     '/glanzpro',
@@ -35,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog',
     '/privacy',
     '/terms',
+    ...Object.values(ARABIC),
   ];
 
   // Service pages come from the CMS, so a new service is listed as soon as it is published.
@@ -52,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1.0 : route === '/blog' ? 0.95 : route === '/glanzpro' || route.startsWith('/services') ? 0.9 : 0.8,
   }));
 
-  const posts = await getAllPosts();
+  const posts = (await getAllPosts()).filter((post) => !post.noindex);
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     ...(post.updatedAt || post.date ? { lastModified: new Date(post.updatedAt || post.date).toISOString() } : {}),

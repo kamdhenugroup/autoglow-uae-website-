@@ -91,6 +91,14 @@ async function main() {
     await payload.updateGlobal({ slug: 'translations', data: { items } as never, ...ctx })
     console.log('translations', items.length)
   }
+
+  const content = read<Record<string, { wording: unknown[] } & Record<string, unknown>>>('page-content')
+  for (const [slug, key] of [['home-page', 'home'], ['gallery-page', 'gallery'], ['contact-page', 'contact'], ['services-page', 'servicesPage']] as const) {
+    const now = (await payload.findGlobal({ slug, depth: 0 })) as { wording?: unknown[] | null }
+    if (now.wording?.length) continue
+    await payload.updateGlobal({ slug, data: content[key] as never, ...ctx })
+    console.log('page content', slug)
+  }
   console.log('done')
   process.exit(0)
 }

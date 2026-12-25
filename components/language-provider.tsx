@@ -1,6 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isArabicPath, otherLanguage } from "@/lib/arabic";
 import { playSound } from "@/lib/sounds";
 
 type Language = "en" | "ar";
@@ -203,24 +206,24 @@ export function LanguageProvider({
   children: ReactNode;
   overrides?: Record<string, { en: string; ar: string }>;
 }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("autoglow_language") as Language;
-      if (savedLang === "ar" || savedLang === "en") return savedLang;
-    }
-    return "en";
-  });
-  const [dir, setDir] = useState<Direction>(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("autoglow_language") as Language;
-      if (savedLang === "ar") return "rtl";
-    }
-    return "ltr";
-  });
+  // Arabic addresses (/ar) are always Arabic. Elsewhere the first paint is English, as in the page source,
+  // and a visitor who chose Arabic before gets it right after.
+  const arabicPage = isArabicPath(usePathname());
+  const [chosen, setChosen] = useState<Language>("en");
+  const language: Language = arabicPage ? "ar" : chosen;
+  const dir: Direction = language === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("autoglow_language") === "ar") setChosen("ar");
+    } catch {}
+  }, []);
+
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    setDir(lang === "ar" ? "rtl" : "ltr");
-    localStorage.setItem("autoglow_language", lang);
+    setChosen(lang);
+    try {
+      localStorage.setItem("autoglow_language", lang);
+    } catch {}
   };
 
   // Sync document attributes
@@ -276,18 +279,34 @@ export function useLanguage() {
 
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
-  return (
-    <button
-      onClick={() => {
-        setLanguage(language === 'en' ? 'ar' : 'en');
-        playSound("tick");
-      }}
-      className="text-xs font-mono font-semibold uppercase tracking-wider px-2 py-1.5 rounded border border-border/80 hover:border-foreground/50 hover:bg-muted/35 transition-all select-none cursor-pointer flex items-center gap-1 shrink-0"
-      title={language === 'en' ? 'Switch to Arabic' : 'التغيير إلى الإنجليزية'}
-    >
-      <span className={language === 'en' ? 'font-bold text-foreground' : 'text-foreground/40'}>EN</span>
-      <span className="text-foreground/20">|</span>
-      <span className={language === 'ar' ? 'font-bold text-foreground font-sans' : 'text-foreground/40'}>عربي</span>
+  const pathname = usePathname();
+  const next: Language = language === "en" ? "ar" : "en";
+  // Pages that exist in both languages link to each other, so search engines find both.
+  const twin = next === "ar" || isArabicPath(pathname) ? otherLanguage(pathname) : null;
+  const pick = () => {
+    setLanguage(next);
+    playSound("tick");
+  };
+  const shared = {
+    onClick: pick,
+    className:
+      "text-xs font-mono font-semibold uppercase tracking-wider px-2 py-1.5 rounded border border-border/80 hover:border-foreground/50 hover:bg-muted/35 transition-all select-none cursor-pointer flex items-center gap-1 shrink-0",
+    title: language === "en" ? "Switch to Arabic" : "التغيير إلى الإنجليزية",
+  };
+  const label = (
+    <>
+      <span className={language === "en" ? "font-bold text-foreground" : "text-foreground/70"}>EN</span>
+      <span className="text-foreground/20" aria-hidden="true">|</span>
+      <span className={language === "ar" ? "font-bold text-foreground font-sans" : "text-foreground/70"} lang="ar">عربي</span>
+    </>
+  );
+  return twin ? (
+    <Link href={twin} hrefLang={next} {...shared}>
+      {label}
+    </Link>
+  ) : (
+    <button type="button" {...shared}>
+      {label}
     </button>
   );
 }

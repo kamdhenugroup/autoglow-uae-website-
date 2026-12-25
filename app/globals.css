@@ -10,6 +10,8 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: #ffffff;
+  --color-muted-foreground: var(--muted);
   --color-placeholder-from: var(--placeholder-from);
   --color-placeholder-to: var(--placeholder-to);
 
@@ -31,7 +33,7 @@
     --foreground: #0A1A33;
     --surface: #F5F2EC;
     --surface-hover: #ECE7DF;
-    --muted: #6B7280;
+    --muted: #5B6270;
     --border: #E8E3D9;
     --accent: #CD2B34;
     --accent-hover: #A82028;
@@ -88,3 +90,15 @@
   pointer-events: none !important;
 }
 
+
+/* Motion in plain CSS: nothing waits for scripts before it can be seen. */
+[data-reveal] { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-reveal].reveal-wait { opacity: 0; transform: translateY(20px); }
+@keyframes page-in { from { opacity: 0.85; } }
+@keyframes rise-in { from { transform: translateY(24px); } }
+.page-in { animation: page-in 0.12s ease-out; }
+.rise-in { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .rise-in { animation: none; }
+  [data-reveal] { transition: none; }
+}

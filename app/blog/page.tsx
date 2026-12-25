@@ -1,15 +1,14 @@
 import { getAllPosts } from "@/lib/blogs";
 import Link from "next/link";
 import Image from "next/image";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/icon";
 import { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 import { Avatar } from "@usespaceui/avatars/react";
 
-export const metadata: Metadata = {
-  title: "AutoGlow Blog | Expert Automotive Detailing & PPF Insights UAE",
-  description: "Read expert articles, guides, and news on paint protection film, ceramic coatings, supercar detailing, and automotive care in Dubai and Abu Dhabi.",
-  keywords: "autoglow blog, ppf guide dubai, car detailing tips uae, ceramic coating abu dhabi, xpel protection",
-};
+export const metadata: Metadata = buildMetadata({ path: "/blog" });
 
 export default async function BlogPageIndex() {
   const posts = await getAllPosts();
@@ -18,6 +17,7 @@ export default async function BlogPageIndex() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 pb-20">
+      <JsonLd data={breadcrumbSchema([{ name: "Guides", path: "/blog" }])} />
       {/* Hero Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-16 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono uppercase tracking-widest mb-4">
@@ -27,7 +27,7 @@ export default async function BlogPageIndex() {
         <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight mb-6">
           Automotive Intelligence & Journal
         </h1>
-        <p className="text-foreground/60 text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-foreground/70 text-lg max-w-2xl mx-auto leading-relaxed">
           Expert insights, technical breakdowns, and maintenance guides on paint protection, ceramic coatings, and supercar craftsmanship in Dubai and Abu Dhabi.
         </p>
       </div>
@@ -35,9 +35,9 @@ export default async function BlogPageIndex() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {posts.length === 0 ? (
           <div className="text-center py-20 bg-surface/40 border border-border rounded-2xl">
-            <Icon icon="solar:document-add-linear" className="w-12 h-12 text-foreground/40 mx-auto mb-4" />
-            <h3 className="font-display text-xl font-bold mb-2">No Articles Published Yet</h3>
-            <p className="text-foreground/60 text-sm max-w-md mx-auto">
+            <Icon icon="solar:document-add-linear" className="w-12 h-12 text-foreground/70 mx-auto mb-4" />
+            <h2 className="font-display text-xl font-bold mb-2">No Articles Published Yet</h2>
+            <p className="text-foreground/70 text-sm max-w-md mx-auto">
               Our marketing and editorial team are preparing in-depth guides. Drop markdown files in <code className="font-mono text-accent">content/blogs/</code> to publish instantly!
             </p>
           </div>
@@ -55,6 +55,8 @@ export default async function BlogPageIndex() {
                       src={featuredPost.coverImage}
                       alt={featuredPost.ogImageAlt || featuredPost.title}
                       fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 58vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                       referrerPolicy="no-referrer"
                     />
@@ -66,7 +68,7 @@ export default async function BlogPageIndex() {
                   </div>
                   <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-4 text-xs font-mono text-foreground/50 mb-3">
+                      <div className="flex items-center gap-4 text-xs font-mono text-foreground/70 mb-3">
                         <span className="text-accent">{featuredPost.category}</span>
                         <span>•</span>
                         <span>{featuredPost.date}</span>
@@ -88,7 +90,7 @@ export default async function BlogPageIndex() {
                         </div>
                         <div>
                           <div className="text-xs font-semibold">{featuredPost.author}</div>
-                          <div className="text-[10px] text-foreground/50 font-mono">{featuredPost.authorRole}</div>
+                          <div className="text-[10px] text-foreground/70 font-mono">{featuredPost.authorRole}</div>
                         </div>
                       </div>
                       <span className="inline-flex items-center gap-2 text-xs font-mono font-medium text-accent group-hover:translate-x-1 transition-transform">
@@ -103,10 +105,10 @@ export default async function BlogPageIndex() {
             {/* Remaining Posts Grid */}
             {remainingPosts.length > 0 && (
               <div>
-                <h3 className="font-display text-2xl font-bold mb-8 flex items-center gap-3">
+                <h2 className="font-display text-2xl font-bold mb-8 flex items-center gap-3">
                   <Icon icon="solar:layers-bold-duotone" className="w-6 h-6 text-accent" />
                   Latest Articles
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {remainingPosts.map((post) => (
                     <Link
@@ -120,6 +122,7 @@ export default async function BlogPageIndex() {
                             src={post.coverImage}
                             alt={post.ogImageAlt || post.title}
                             fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                             referrerPolicy="no-referrer"
                           />
@@ -130,7 +133,7 @@ export default async function BlogPageIndex() {
                           </div>
                         </div>
                         <div className="p-6">
-                          <div className="flex items-center gap-3 text-xs font-mono text-foreground/50 mb-2">
+                          <div className="flex items-center gap-3 text-xs font-mono text-foreground/70 mb-2">
                             <span>{post.date}</span>
                             <span>•</span>
                             <span>{post.readingTime}</span>

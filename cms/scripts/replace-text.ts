@@ -42,6 +42,8 @@ async function main() {
     if (!dry) await payload.updateGlobal({ slug, data: data as never, depth: 0 })
   }
   console.log(dry ? 'dry run, nothing saved' : 'saved')
+  // The hooks tell the website to refresh a few seconds after each save, so stay open until that has been sent.
+  if (!dry) await new Promise((r) => setTimeout(r, 8000))
   process.exit(0)
 }
 
